@@ -18,48 +18,44 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=Saira:wdth,wght@112,700&amp;display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 </head>
 <body>
 
-<div class="grid-bg" aria-hidden="true"></div>
-
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
-    <nav class="main-nav">
-      <a href="index.html#about" data-nav="about">ABOUT</a>
-      <a href="projects.html" data-nav="projects">PROJECTS</a>
-      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="main-nav" aria-label="Main">
+      <a class="home" href="index.html">Garrett H.</a>
+      <a href="index.html#about">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="index.html#skills">Skills</a>
     </nav>
-    <div class="header-actions">
-      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
-        <span class="bg-toggle-dot"></span>TRON
-      </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="plain-btn" id="themeBtn" type="button">Light mode</button>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-  <section class="page-banner">
-    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
-    <p class="breadcrumb"><a href="index.html">HOME</a> // <a href="projects.html">PROJECTS</a> // EDGE BAR</p>
-    <h1 class="page-title">Edge Bar</h1>
-    <p class="page-desc">A drop-down dashboard for the top of your screen. Push the mouse to the edge and tasks, notes, live PC stats, music and your calendar slide down over everything.</p>
+  <section class="banner" aria-label="Introduction">
+    <canvas class="cycles" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="banner-text" data-wall>
+        <a class="up" href="projects.html">&larr; All projects</a>
+        <h1>Edge Bar</h1>
+        <p>A drop-down dashboard for the top of your screen. Push the mouse to the edge and tasks, notes, live PC stats, music and your calendar slide down over everything.</p>
+      </div>
+    </div>
+    <button class="plain-btn motion-btn" id="motionBtn" type="button" data-wall>Pause motion</button>
   </section>
 
-  <section class="section section--first">
-    <div class="section-inner">
+  <section class="section">
+    <div class="wrap">
 
-      <a href="projects.html" class="back-link">&larr; ALL PROJECTS</a>
-
-      <div class="case-section accent-cyan reveal">
+      <div class="case-section">
         <h2>Concept</h2>
         <p>The Corsair Xeneon Edge is a thin touchscreen that sits under a monitor and shows widgets. Edge Bar gives you that without the extra screen: push the mouse to the top edge and a dashboard slides down over whatever you're doing, with tasks, notes, live PC stats, music and your calendar. Move away and it tucks back up.</p>
         <div class="evidence-grid evidence-grid--wide">
@@ -67,48 +63,48 @@
             <a href="assets/edge-bar-main.webp" target="_blank" rel="noopener">
               <img src="assets/edge-bar-main.webp" alt="Edge Bar main page with a clock, CPU, RAM and GPU gauges, a task list, a notes scratchpad and drive space" loading="lazy">
             </a>
-            <figcaption><strong>MAIN PAGE</strong>Clock and next event, live CPU / RAM / GPU, tasks with due dates read from plain text ("call dentist tomorrow 3pm"), notes and drive space. Example data.</figcaption>
+            <figcaption><strong>Main page</strong>Clock and next event, live CPU / RAM / GPU, tasks with due dates read from plain text ("call dentist tomorrow 3pm"), notes and drive space. Example data.</figcaption>
           </figure>
           <figure class="evidence-frame">
             <a href="assets/edge-bar-focus.webp" target="_blank" rel="noopener">
               <img src="assets/edge-bar-focus.webp" alt="Edge Bar focus page with a running focus timer, the day's calendar, tasks and a habit tracker" loading="lazy">
             </a>
-            <figcaption><strong>FOCUS PAGE</strong>A focus timer tied to a task, the calendar from an ICS link, and habits. Pages can switch on by themselves at set hours.</figcaption>
+            <figcaption><strong>Focus page</strong>A focus timer tied to a task, the calendar from an ICS link, and habits. Pages can switch on by themselves at set hours.</figcaption>
           </figure>
           <figure class="evidence-frame">
             <a href="assets/edge-bar-voice-grid-drop.webp" target="_blank" rel="noopener">
               <img src="assets/edge-bar-voice-grid-drop.webp" alt="Edge Bar showing a drop target reading Release to add to Scratchpad while a Voice Grid memo is dragged onto it" loading="lazy">
             </a>
-            <figcaption><strong>VOICE GRID HAND-OFF</strong>Dragging a memo out of Voice Grid to the top of the screen drops its text into the open note.</figcaption>
+            <figcaption><strong>Voice Grid hand-off</strong>Dragging a memo out of Voice Grid to the top of the screen drops its text into the open note.</figcaption>
           </figure>
         </div>
       </div>
 
-      <div class="case-section accent-amber reveal">
-        <h2>How It Works</h2>
+      <div class="case-section">
+        <h2>How it works</h2>
         <div class="feature-grid">
-          <div class="feature-card accent-cyan">
-            <h3>Lives Wherever You Want</h3>
+          <div class="feature-card">
+            <h3>Lives wherever you want</h3>
             <p>Top, bottom or side edge, a floating window that snaps to screen edges, or docked full-time on a small second monitor. It remembers its monitor, falls back if that one is unplugged, and stays out of the way of fullscreen games and video.</p>
           </div>
-          <div class="feature-card accent-amber">
-            <h3>Real System Data</h3>
+          <div class="feature-card">
+            <h3>Real system data</h3>
             <p>CPU, RAM and GPU load from Windows performance counters (Intel, AMD and NVIDIA), per-app volume and now-playing through a small PowerShell helper, and a warning that names the app using the most memory when RAM stays above 90%.</p>
           </div>
-          <div class="feature-card accent-cyan">
-            <h3>Design It On the Bar</h3>
+          <div class="feature-card">
+            <h3>Design it on the Bar</h3>
             <p>Each page is a grid of tiles you drag, resize and add to directly on the bar, with a keyboard path for every action. Settings covers themes, animated backgrounds, timing and hot-zone width.</p>
           </div>
-          <div class="feature-card accent-amber">
-            <h3>Sync Without a Server</h3>
+          <div class="feature-card">
+            <h3>Sync without a server</h3>
             <p>Pick a OneDrive or Dropbox folder on two PCs and tasks and notes stay in step. Each item carries a change stamp and the merge is item by item, newest edit wins.</p>
           </div>
         </div>
       </div>
 
-      <div class="case-section accent-cyan reveal">
+      <div class="case-section">
         <h2>Privacy</h2>
-        <ul class="resume-list">
+        <ul class="points">
           <li><strong>Clipboard history</strong> is text only, kept in memory and gone when the app quits. Anything a password manager marks as secret is skipped.</li>
           <li><strong>Nothing leaves the PC</strong> except the weather lookup (Open-Meteo, no key), the calendar links you add and the sync file in the folder you chose.</li>
           <li><strong>The Voice Grid hand-off</strong> is a relay that only answers requests from the same machine, so nothing on the network can inject text into your notes.</li>
@@ -117,8 +113,8 @@
         <p>The code is private for now. I'm happy to walk through it or give a live demo in an interview.</p>
       </div>
 
-      <div class="case-section accent-amber reveal">
-        <h2>Tech Stack</h2>
+      <div class="case-section">
+        <h2>Tech stack</h2>
         <div class="tech-tags">
           <span>Electron</span>
           <span>Node.js</span>
@@ -128,9 +124,9 @@
           <span>iCalendar (ICS)</span>
           <span>electron-builder</span>
         </div>
-        <div class="hero-actions hero-actions--start">
-          <a href="project-voice-grid.html" class="btn btn-primary">SEE VOICE GRID</a>
-          <a href="projects.html" class="btn btn-ghost">BACK TO PROJECTS</a>
+        <div class="actions">
+          <a href="project-voice-grid.html" class="btn">See Voice Grid</a>
+          <a href="projects.html" class="btn btn-ghost">Back to projects</a>
         </div>
       </div>
 
@@ -140,7 +136,10 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+  <div class="wrap">
+    <p>&copy; <span id="year"></span> Garrett H.</p>
+    <button class="plain-btn" id="playBtn" type="button">Play the light-cycle game</button>
+  </div>
 </footer>
 
 <script src="script.js"></script>

@@ -18,48 +18,44 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=Saira:wdth,wght@112,700&amp;display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 </head>
 <body>
 
-<div class="grid-bg" aria-hidden="true"></div>
-
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
-    <nav class="main-nav">
-      <a href="index.html#about" data-nav="about">ABOUT</a>
-      <a href="projects.html" data-nav="projects">PROJECTS</a>
-      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="main-nav" aria-label="Main">
+      <a class="home" href="index.html">Garrett H.</a>
+      <a href="index.html#about">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="index.html#skills">Skills</a>
     </nav>
-    <div class="header-actions">
-      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
-        <span class="bg-toggle-dot"></span>TRON
-      </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="plain-btn" id="themeBtn" type="button">Light mode</button>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-  <section class="page-banner">
-    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
-    <p class="breadcrumb"><a href="index.html">HOME</a> // <a href="projects.html">PROJECTS</a> // VOICE GRID</p>
-    <h1 class="page-title">Voice Grid</h1>
-    <p class="page-desc">A private voice journal. Memos, notes and lists on one scrolling timeline of days, transcribed on my own PC, with a phone app that keeps working offline.</p>
+  <section class="banner" aria-label="Introduction">
+    <canvas class="cycles" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="banner-text" data-wall>
+        <a class="up" href="projects.html">&larr; All projects</a>
+        <h1>Voice Grid</h1>
+        <p>A private voice journal. Memos, notes and lists on one scrolling timeline of days, transcribed on my own PC, with a phone app that keeps working offline.</p>
+      </div>
+    </div>
+    <button class="plain-btn motion-btn" id="motionBtn" type="button" data-wall>Pause motion</button>
   </section>
 
-  <section class="section section--first">
-    <div class="section-inner">
+  <section class="section">
+    <div class="wrap">
 
-      <a href="projects.html" class="back-link">&larr; ALL PROJECTS</a>
-
-      <div class="case-section accent-cyan reveal">
+      <div class="case-section">
         <h2>Concept</h2>
         <p>I wanted a journal I would actually keep: talk into it, and the memo lands on today with its words written out. Voice Grid puts voice memos, notes, lists, moods and photos on one long timeline of days that scrolls sideways and zooms out to see weeks at a time. Everything stays on my own PC. Speech-to-text runs locally, there is no account, and no journal entry is sent to anyone else's server.</p>
         <p>It runs as a Windows desktop app, and the same PC serves an installable phone app over my private network. The phone keeps working with no signal and catches up when it can reach the PC again.</p>
@@ -68,13 +64,13 @@
             <a href="assets/voice-grid-memo.webp" target="_blank" rel="noopener">
               <img src="assets/voice-grid-memo.webp" alt="Voice Grid with a voice memo open, showing its waveform, playback controls and the transcribed text" loading="lazy">
             </a>
-            <figcaption><strong>MEMO + TRANSCRIPT</strong>A voice memo opened from the timeline: waveform, playback speed, skip, and the words transcribed on the PC. The text is editable.</figcaption>
+            <figcaption><strong>Memo + transcript</strong>A voice memo opened from the timeline: waveform, playback speed, skip, and the words transcribed on the PC. The text is editable.</figcaption>
           </figure>
           <figure class="evidence-frame">
             <a href="assets/voice-grid-search.webp" target="_blank" rel="noopener">
               <img src="assets/voice-grid-search.webp" alt="Voice Grid search palette with results for the word lab, showing a list and a voice memo" loading="lazy">
             </a>
-            <figcaption><strong>SEARCH (CTRL K)</strong>One box searches every memo, note and list, filters by kind, and also jumps to a date ("oct 3") or runs a command.</figcaption>
+            <figcaption><strong>Search (Ctrl K)</strong>One box searches every memo, note and list, filters by kind, and also jumps to a date ("oct 3") or runs a command.</figcaption>
           </figure>
         </div>
         <div class="evidence-grid evidence-grid--wide">
@@ -82,37 +78,37 @@
             <a href="assets/voice-grid-timeline.webp" target="_blank" rel="noopener">
               <img src="assets/voice-grid-timeline.webp" alt="Voice Grid zoomed out to show three days of memos, notes, lists, moods and a decision wheel" loading="lazy">
             </a>
-            <figcaption><strong>THE TIMELINE</strong>Three days zoomed out to 44%. Items sit wherever you put them inside their day, and the strip along the bottom is a mini-map of every day. Demo data.</figcaption>
+            <figcaption><strong>The timeline</strong>Three days zoomed out to 44%. Items sit wherever you put them inside their day, and the strip along the bottom is a mini-map of every day. Demo data.</figcaption>
           </figure>
         </div>
       </div>
 
-      <div class="case-section accent-amber reveal">
-        <h2>How It Works</h2>
+      <div class="case-section">
+        <h2>How it works</h2>
         <div class="feature-grid">
-          <div class="feature-card accent-cyan">
-            <h3>On-Device Speech to Text</h3>
+          <div class="feature-card">
+            <h3>On-device speech to text</h3>
             <p>Whisper (tiny) runs in a web worker through transformers.js, bundled with the app instead of loaded from a CDN. Recording never waits on the model, and memos recorded before it is ready get their words later.</p>
           </div>
-          <div class="feature-card accent-amber">
-            <h3>Offline-First Phone App</h3>
+          <div class="feature-card">
+            <h3>Offline-first phone app</h3>
             <p>On the phone, a service worker acts as the app's local server: it answers every API call from IndexedDB, serves audio with byte ranges for Safari, and syncs with the PC over HTTPS on Tailscale. Every call to the PC has a time limit, so an unreachable PC never hangs the app.</p>
           </div>
-          <div class="feature-card accent-cyan">
-            <h3>Sync That Doesn't Lose Things</h3>
+          <div class="feature-card">
+            <h3>Sync that doesn't lose things</h3>
             <p>Merging is per item: the newest edit wins, a deletion only wins if it is newer than the edit, and the same note edited on two devices keeps both versions. Day widths and weather sync as separate parts so one device can't overwrite another's layout.</p>
           </div>
-          <div class="feature-card accent-amber">
-            <h3>Journal Tools</h3>
+          <div class="feature-card">
+            <h3>Journal tools</h3>
             <p>Moods, checklists that carry over until done, repeating items, decision wheels, drawings, photos, reminders sent by web push, and a weekly or monthly review page. Saying "note for tomorrow: ..." or "mood four" in a memo files it automatically.</p>
           </div>
         </div>
       </div>
 
-      <div class="case-section accent-cyan reveal">
+      <div class="case-section">
         <h2>Security</h2>
         <p>It's a single-user app on a home network, so the threat model is mostly the network itself and anything that could talk to the local server.</p>
-        <ul class="resume-list">
+        <ul class="points">
           <li><strong>DNS rebinding guard:</strong> the server rejects any request whose Host header isn't localhost, a bare IP or a <code>.local</code> name.</li>
           <li><strong>Strict Content-Security-Policy</strong> with no CDN hosts, plus nosniff, and audio served with a type derived from the file extension rather than the upload.</li>
           <li><strong>Optional PIN lock:</strong> PBKDF2 verifier, a signed HttpOnly cookie for remote devices, and a lockout that doubles from 30 seconds to an hour after 5 wrong guesses.</li>
@@ -121,14 +117,14 @@
         </ul>
       </div>
 
-      <div class="case-section accent-amber reveal">
-        <h2>Testing &amp; Accessibility</h2>
+      <div class="case-section">
+        <h2>Testing &amp; accessibility</h2>
         <p>Over 120 server tests and more than a dozen end-to-end suites that drive the real desktop app offscreen: offline sync, touch gestures at phone size, a scale test with about 4,000 items over 500 days, and an iPhone run in Playwright's WebKit. Accessibility is checked with axe-core (WCAG 2.2 AA, both themes) and by reading Chromium's accessibility tree: every day is a heading, every item is a named group in reading order, and everything works from the keyboard.</p>
         <p>The code is private for now. I'm happy to walk through it or give a live demo in an interview.</p>
       </div>
 
-      <div class="case-section accent-cyan reveal">
-        <h2>Tech Stack</h2>
+      <div class="case-section">
+        <h2>Tech stack</h2>
         <div class="tech-tags">
           <span>Electron</span>
           <span>Node.js / Express</span>
@@ -140,9 +136,9 @@
           <span>Tailscale</span>
           <span>Playwright / axe-core</span>
         </div>
-        <div class="hero-actions hero-actions--start">
-          <a href="project-edge-bar.html" class="btn btn-primary">SEE EDGE BAR</a>
-          <a href="projects.html" class="btn btn-ghost">BACK TO PROJECTS</a>
+        <div class="actions">
+          <a href="project-edge-bar.html" class="btn">See Edge Bar</a>
+          <a href="projects.html" class="btn btn-ghost">Back to projects</a>
         </div>
       </div>
 
@@ -152,7 +148,10 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+  <div class="wrap">
+    <p>&copy; <span id="year"></span> Garrett H.</p>
+    <button class="plain-btn" id="playBtn" type="button">Play the light-cycle game</button>
+  </div>
 </footer>
 
 <script src="script.js"></script>

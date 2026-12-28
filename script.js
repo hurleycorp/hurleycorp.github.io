@@ -1,257 +1,3 @@
-// ===================== Arcade intro: mini Tron preview =====================
-// A small, self-contained light-cycle-style animation for the arcade
-// screen. Deliberately NOT the real grid engine (createGridEngine) --
-// different sizing model (a small fixed container instead of the full
-// page) and this is disposable/torn down within a few seconds, so it's
-// not worth coupling to the real game's logic. Same visual language
-// (colored trail + glowing head, simple turn-avoid-the-wall movement),
-// scaled down.
-function startMiniTronPreview(canvas) {
-  const ctx = canvas.getContext('2d');
-  const dpr = Math.max(window.devicePixelRatio || 1, 1);
-  const CELL = 6;
-  const rect = canvas.getBoundingClientRect();
-  const cols = Math.max(Math.floor(rect.width / CELL), 10);
-  const rows = Math.max(Math.floor(rect.height / CELL), 10);
-  canvas.width = cols * CELL * dpr;
-  canvas.height = rows * CELL * dpr;
-  canvas.style.width = `${cols * CELL}px`;
-  canvas.style.height = `${rows * CELL}px`;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const DIRS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
-  const TURNS = { up: ['left', 'right'], down: ['left', 'right'], left: ['up', 'down'], right: ['up', 'down'] };
-  const COLORS = ['#37f4ff', '#7c6bff', '#ffb84d'];
-
-  let grid;
-  let bots;
-
-  function inBounds(x, y) { return x >= 0 && y >= 0 && x < cols && y < rows; }
-  function isFree(x, y) { return inBounds(x, y) && !grid[y][x]; }
-
-  function spawn(id, color) {
-    const margin = 2;
-    const x = margin + Math.floor(Math.random() * Math.max(cols - margin * 2, 1));
-    const y = margin + Math.floor(Math.random() * Math.max(rows - margin * 2, 1));
-    const dir = Object.keys(DIRS)[Math.floor(Math.random() * 4)];
-    return { id, color, x, y, dir, alive: true, trail: [{ x, y }] };
-  }
-
-  function reset() {
-    grid = Array.from({ length: rows }, () => new Array(cols).fill(0));
-    bots = COLORS.map((c, i) => spawn(i, c));
-    bots.forEach((b) => { grid[b.y][b.x] = b.id + 1; });
-  }
-  reset();
-
-  function chooseDir(bot) {
-    const candidates = [bot.dir, ...TURNS[bot.dir]].filter((dir) => {
-      const d = DIRS[dir];
-      return isFree(bot.x + d.x, bot.y + d.y);
-    });
-    if (!candidates.length) return bot.dir;
-    if (candidates.includes(bot.dir) && Math.random() < 0.65) return bot.dir;
-    return candidates[Math.floor(Math.random() * candidates.length)];
-  }
-
-  function tick() {
-    const alive = bots.filter((b) => b.alive);
-    if (alive.length <= 1) { reset(); return; }
-    const moves = alive.map((b) => {
-      const dir = chooseDir(b);
-      const d = DIRS[dir];
-      return { bot: b, dir, nx: b.x + d.x, ny: b.y + d.y };
-    });
-    moves.forEach((m) => {
-      const row = grid[m.ny];
-      const dead = !inBounds(m.nx, m.ny) || (row && row[m.nx]) ||
-        moves.some((o) => o !== m && o.nx === m.nx && o.ny === m.ny);
-      if (dead) { m.bot.alive = false; return; }
-      m.bot.dir = m.dir;
-      m.bot.x = m.nx;
-      m.bot.y = m.ny;
-      m.bot.trail.push({ x: m.nx, y: m.ny });
-      grid[m.ny][m.nx] = m.bot.id + 1;
-    });
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, cols * CELL, rows * CELL);
-    bots.forEach((bot) => {
-      const trail = bot.trail;
-      if (trail.length > 1) {
-        ctx.strokeStyle = bot.color;
-        ctx.lineWidth = 2;
-        ctx.lineCap = 'square';
-        ctx.beginPath();
-        ctx.moveTo(trail[0].x * CELL + CELL / 2, trail[0].y * CELL + CELL / 2);
-        for (let i = 1; i < trail.length; i++) {
-          ctx.lineTo(trail[i].x * CELL + CELL / 2, trail[i].y * CELL + CELL / 2);
-        }
-        ctx.stroke();
-      }
-      if (bot.alive) {
-        ctx.fillStyle = bot.color;
-        ctx.shadowColor = bot.color;
-        ctx.shadowBlur = 6;
-        ctx.fillRect(bot.x * CELL + 1, bot.y * CELL + 1, CELL - 2, CELL - 2);
-        ctx.shadowBlur = 0;
-      }
-    });
-  }
-
-  const handle = setInterval(() => { tick(); draw(); }, 90);
-  draw();
-  return function stop() { clearInterval(handle); };
-}
-
-// ===================== Arcade intro sequence =====================
-// Replaces the old typed-out fake boot log with two beats, no zoom/
-// transition anymore (that was tried across several iterations and
-// dropped by request in favor of something simpler and more reliable):
-//   1. Arcade cabinet appears, a tiny live Tron preview plays on its
-//      screen, then cross-fades into a small mockup of the site itself
-//      (same fonts/gradient/logo, not a live copy -- see arcadeSitePreview
-//      comment below) -- reads as "the site loading up" on the screen.
-//   2. After a hold, the cabinet fades out (a plain opacity transition,
-//      not a zoom/transform). The page-reveal cover (see
-//      runPageRevealSequence() below) is dropped in underneath it --
-//      already fully opaque, just not yet animating -- at the moment
-//      the fade starts, so the cabinet fades into that cover instead of
-//      into the raw real page. Only once the cabinet is actually gone
-//      does the cover's own top-to-bottom wipe start playing.
-// Returns true if the intro actually ran (first visit this session, not
-// reduced-motion), false if it was skipped outright -- callers use that
-// to know whether they still need to trigger the page-reveal themselves.
-function runIntroSequence() {
-  const overlay = document.getElementById('introOverlay');
-  const canvas = document.getElementById('introCanvas');
-  const cabinet = document.getElementById('arcadeCabinet');
-  const screenEl = document.getElementById('arcadeScreen');
-  const label = document.getElementById('introLabel');
-  const sitePreview = document.getElementById('arcadeSitePreview');
-  if (!overlay || !canvas || !cabinet || !screenEl) return false;
-
-  let seen = null;
-  try { seen = localStorage.getItem('gh_intro_seen'); } catch (e) {}
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (seen || reduced) {
-    overlay.remove();
-    return false;
-  }
-
-  let stopPreview = null;
-  requestAnimationFrame(() => {
-    stopPreview = startMiniTronPreview(canvas);
-  });
-
-  let sitePreviewShown = false;
-  function showSitePreview() {
-    if (sitePreviewShown) return;
-    sitePreviewShown = true;
-    if (label) label.classList.add('hidden');
-    if (sitePreview) sitePreview.classList.add('visible');
-  }
-
-  const FADE_MS = 500;
-  const SKIP_EVENTS = ['pointerdown', 'wheel', 'touchstart']; // any click, scroll or tap skips straight to the page
-
-  let finished = false;
-  function finish() {
-    if (finished) return;
-    finished = true;
-    window.removeEventListener('keydown', onKey);
-    for (const ev of SKIP_EVENTS) window.removeEventListener(ev, finish);
-    // Cancel whichever of the two beat timers hasn't fired yet -- without
-    // this, an early skip still left the site-mockup timer live, which
-    // would go on to touch classList on elements inside an overlay
-    // that's already been removed from the DOM a few seconds earlier.
-    // Harmless in practice (no visible effect), but pointless work on a
-    // detached element, worth cancelling cleanly.
-    clearTimeout(sitePreviewTimer);
-    clearTimeout(finishTimer);
-    if (stopPreview) stopPreview();
-    try { localStorage.setItem('gh_intro_seen', '1'); } catch (e) {}
-
-    // Insert the page-reveal cover NOW, underneath the still-visible
-    // cabinet (it comes back paused -- see runPageRevealSequence()) --
-    // not after the fade finishes. The cabinet fading to transparent
-    // over the next 500ms would otherwise expose the real, un-wiped
-    // page behind it for a moment before the reveal cover existed at
-    // all. With it already in place (fully opaque, z-index below the
-    // still-fading cabinet), that gap closes: the cabinet just fades
-    // into the reveal cover instead of fading into raw page content.
-    const startReveal = runPageRevealSequence();
-
-    overlay.classList.add('fade-out');
-    setTimeout(() => {
-      overlay.remove();
-      startReveal(); // cabinet's fully gone now -- start the actual wipe
-    }, FADE_MS);
-  }
-
-  function onKey() { finish(); }
-  window.addEventListener('keydown', onKey, { once: true });
-  for (const ev of SKIP_EVENTS) window.addEventListener(ev, finish, { passive: true });
-
-  const sitePreviewTimer = setTimeout(showSitePreview, 1200); // canvas preview -> site mockup
-  const finishTimer = setTimeout(finish, 3100); // hold, then cut straight to the real page
-  return true;
-}
-
-// ===================== Page load reveal (CRT-style top-to-bottom wipe) =====================
-// A covering panel wipes away from top to bottom over the real page,
-// like an old page rendering in top-down as it streams in, with a
-// bright scanline band riding the wipe's leading edge for a brief
-// CRT-scan flicker as it passes. Entirely CSS-driven (a clip-path
-// animation on the cover, a translateY animation on the scan band --
-// no layout-triggering properties, same lesson learned from the arcade
-// intro's lag issue earlier); this function just creates the elements,
-// lets the CSS animations run, and removes them once done.
-//
-// Runs after the arcade intro's hard cut on first visit (chained from
-// finish() above), or directly on every other page load/page (see the
-// runIntroSequence() return value check in the init block below).
-// Inserts the reveal cover immediately (already fully opaque/covering,
-// but with its animation paused at frame one) and returns a start()
-// function that actually plays the wipe. Splitting insertion from
-// playback like this lets a caller -- namely the arcade intro's
-// finish() -- drop the cover into place right away, underneath
-// whatever's still fading out on top of it, so there's no gap where
-// the real page is exposed between that fade finishing and this
-// existing. Callers with nothing else going on (every other page, or
-// reduced-motion/already-seen skips of the intro) just call the
-// returned function immediately.
-function runPageRevealSequence() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-
-  const reveal = document.createElement('div');
-  reveal.className = 'page-reveal';
-  reveal.setAttribute('aria-hidden', 'true');
-  reveal.style.animationPlayState = 'paused';
-  const scan = document.createElement('div');
-  scan.className = 'page-reveal-scan';
-  scan.style.animationPlayState = 'paused';
-  reveal.appendChild(scan);
-  document.body.appendChild(reveal);
-
-  const REVEAL_MS = 700;
-  reveal.addEventListener('animationend', () => reveal.remove());
-
-  let started = false;
-  return function start() {
-    if (started) return;
-    started = true;
-    reveal.style.animationPlayState = 'running';
-    scan.style.animationPlayState = 'running';
-    // Fallback in case animationend doesn't fire for some reason (e.g.
-    // the tab was backgrounded and the animation got suspended/skipped).
-    // Timed from here (actual playback start), not from insertion --
-    // the cover may have sat paused for a while before this runs.
-    setTimeout(() => { if (reveal.isConnected) reveal.remove(); }, REVEAL_MS + 300);
-  };
-}
-
 // ===================== Text scramble (prescript demo) =====================
 // Mirrors the real firmware's "scramble reveal" text renderer (see
 // drawPrescript() in beeper.ino): characters cycle through noise before
@@ -282,33 +28,13 @@ function scrambleText(el, finalText) {
   requestAnimationFrame(frame);
 }
 
-// ===================== Scramble on load (above-the-fold text) =====================
-// [data-scramble] pieces inside a .reveal element are handled by the
-// IntersectionObserver in setupReveal(); anything marked [data-scramble-load]
-// is above the fold and just decodes in once, right after the boot overlay.
-function setupScrambleOnLoad() {
-  document.querySelectorAll('[data-scramble-load]').forEach((el) => {
-    scrambleText(el, el.textContent.trim());
-  });
-}
-
-// ===================== Background: light-cycle grid battle =====================
-// Bots dueling on a grid behind the page, and the base for the secret
-// playable game in the footer. The header's TRON button turns it on and off.
-let gridEngine = null;
-
-// A real grid-battle simulation, not just decorative trails: each runner
-// leaves a solid wall behind it that persists for the whole round. Runners
-// die on hitting a wall (their own, an opponent's, or the arena boundary)
-// or on a head-on collision with another runner. Last one standing (or a
-// mutual wipeout) ends the round; the board clears and a new one begins.
-// Also doubles as the secret playable game: one "bot" can be handed off to
-// keyboard control (see beginPrompt/beginCountdown below) without changing
-// any of the underlying simulation or collision logic.
+// ===================== The light-cycle game =====================
+// Four riders on a grid, each leaving a solid wall behind it. Riders die on hitting a wall (their
+// own, an opponent's, or the edge) or head-on with another rider; last one standing wins. The
+// footer button opens it over the whole window and hands one rider to the keyboard.
+// createGridEngine() is the simulation and its drawing; setupGame() below is the window and the keys.
 function createGridEngine() {
   const canvas = document.createElement('canvas');
-  canvas.className = 'lightcycle-bg';
-  canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
 
   const CELL = 22;
@@ -368,13 +94,11 @@ function createGridEngine() {
   let roundTicks = 0;
   let running = false; // is the canvas mounted/active at all
   let paused = false; // frozen between rounds, or during a prompt/countdown
-  let inks = {}; // each bot's colour as a left-to-right gradient, see tint()
   let tickHandle = null;
   let tickRunning = false;
   let rafRunning = false;
-  let resizeHandle = null;
 
-  let mode = 'ambient'; // 'ambient' | 'prompt' | 'countdown' | 'playing' | 'gameover'
+  let mode = 'off'; // 'off' | 'prompt' | 'countdown' | 'playing' | 'gameover'
   let playerId = null;
   let pendingDir = null;
   let onHudUpdate = null;
@@ -407,15 +131,6 @@ function createGridEngine() {
     };
   }
 
-  function randomSpawn(id, color) {
-    // Start somewhere with breathing room, not jammed against an edge.
-    const margin = 4;
-    const x = margin + Math.floor(Math.random() * Math.max(cols - margin * 2, 1));
-    const y = margin + Math.floor(Math.random() * Math.max(rows - margin * 2, 1));
-    const dir = Object.keys(DIRS)[Math.floor(Math.random() * 4)];
-    return spawnBot(id, color, x, y, dir);
-  }
-
   // The four starting points form a "+" around the arena center, out on
   // the tips of each arm — but every runner faces back inward, so the
   // moment the countdown ends all four converge on the middle instead of
@@ -428,29 +143,8 @@ function createGridEngine() {
     return spawnBot(id, color, cx + d.x * arm, cy + d.y * arm, OPPOSITE[armDir]);
   }
 
-  // Full strength in the margins, a trace behind the 1100px text column. Baked
-  // into the stroke colour so the canvas needs no CSS mask, opacity or blending
-  // (each of those is a full-screen pass per frame without a graphics card).
-  function tint(color, width) {
-    const ink = ctx.createLinearGradient(0, 0, width, 0);
-    const stop = (x, alpha) => ink.addColorStop(Math.min(Math.max(x / width, 0), 1), color + alpha);
-    const mid = width / 2;
-    stop(mid - 700, '99'); // 0.6
-    stop(mid - 575, '33'); // 0.2
-    stop(mid + 575, '33');
-    stop(mid + 700, '99');
-    return ink;
-  }
-  const inkFor = (color) => (mode === 'ambient' && inks[color]) || color; // the game is always at full strength
-
   function resize() {
-    // window.innerWidth/innerHeight include the scrollbar's own width when
-    // one is rendered, so sizing the canvas off those numbers made it
-    // consistently wider/taller than the actual visible content area
-    // whenever a scrollbar showed up -- pushing part of the grid (and any
-    // bot that wandered into it) behind/off past the scrollbar. clientWidth/
-    // clientHeight on the root element exclude the scrollbar, so the canvas
-    // now always matches exactly what's actually visible.
+    // clientWidth/Height leave out the scrollbar; innerWidth would put part of the arena behind it.
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
     // One canvas pixel per CSS pixel on every screen: these are 3px straight
@@ -458,25 +152,12 @@ function createGridEngine() {
     // and upload on every tick for no visible gain.
     canvas.width = viewportWidth;
     canvas.height = viewportHeight;
-    inks = Object.fromEntries(COLORS.map((color) => [color, tint(color, viewportWidth)]));
     // Floored rather than left to reach 0/negative -- a hidden/occluded tab
     // can report a 0 clientWidth/Height before its first real layout pass,
     // and randomSpawn()'s margin-based placement assumes a grid with real
     // room in it either way.
     cols = Math.max(Math.ceil(viewportWidth / CELL), 10);
     rows = Math.max(Math.ceil(viewportHeight / CELL), 10);
-  }
-
-  function startAmbientRound() {
-    makeGrid();
-    effects = [];
-    roundTicks = 0;
-    paused = false;
-    mode = 'ambient';
-    playerId = null;
-    bots = COLORS.map((color, i) => randomSpawn(i, color));
-    bots.forEach((b) => { grid[b.y][b.x] = b.id + 1; });
-    draw();
   }
 
   function startCrossFormation() {
@@ -489,11 +170,6 @@ function createGridEngine() {
     playerId = 0; // the "up" arm becomes the player-controlled runner
     pendingDir = bots[0].dir;
     draw();
-  }
-
-  function reset() {
-    resize();
-    startAmbientRound();
   }
 
   // Bounded flood-fill from a candidate cell — how much open space does
@@ -765,13 +441,6 @@ function createGridEngine() {
       if (!playerAlive) { endGame('lost'); return; }
       if (opponentsLeft === 0) { endGame('won'); return; }
       if (roundTicks > MAX_ROUND_TICKS) { endGame('won'); return; }
-    } else if (alive.length <= 1 || roundTicks > MAX_ROUND_TICKS) {
-      const winner = alive[0];
-      if (winner) triggerCrash(winner.x, winner.y, winner.color); // small flourish, not a death
-      paused = true;
-      draw();
-      setTimeout(startAmbientRound, ROUND_PAUSE_MS);
-      return;
     }
 
     // Decide moves from current grid state, then resolve all at once so
@@ -859,7 +528,7 @@ function createGridEngine() {
     // older stretch, one for the fully-opaque recent stretch.
     const trail = bot.trail;
     if (trail.length < 2) return;
-    ctx.strokeStyle = inkFor(bot.color);
+    ctx.strokeStyle = bot.color;
     ctx.lineWidth = 3;
     ctx.lineCap = 'square';
     ctx.lineJoin = 'round';
@@ -880,7 +549,7 @@ function createGridEngine() {
     const horizontal = bot.dir === 'left' || bot.dir === 'right';
     const w = horizontal ? CELL * 0.55 : CELL * 0.32;
     const h = horizontal ? CELL * 0.32 : CELL * 0.55;
-    ctx.fillStyle = inkFor(bot.color);
+    ctx.fillStyle = bot.color;
     ctx.shadowColor = bot.color;
     ctx.shadowBlur = 10;
     ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
@@ -937,13 +606,13 @@ function createGridEngine() {
       const cx = fx.x * CELL + CELL / 2;
       const cy = fx.y * CELL + CELL / 2;
       ctx.globalAlpha = 1 - t;
-      ctx.strokeStyle = inkFor(fx.color);
+      ctx.strokeStyle = fx.color;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, 4 + t * CELL * 1.8, 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = (1 - t) * 0.6;
-      ctx.fillStyle = inkFor(fx.color);
+      ctx.fillStyle = fx.color;
       ctx.beginPath();
       ctx.arc(cx, cy, Math.max(6 - t * 6, 0), 0, Math.PI * 2);
       ctx.fill();
@@ -1001,38 +670,21 @@ function createGridEngine() {
     })();
   }
 
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeHandle);
-    resizeHandle = setTimeout(() => { if (running) reset(); }, 200);
-  });
-
-  // ---------- Public lifecycle ----------
-  function show() {
-    running = true;
-    if (!canvas.isConnected) document.body.prepend(canvas);
-    resize();
-    if (bots.length === 0) startAmbientRound();
-    else draw();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      startTickLoop();
-    }
-  }
-
-  function hide() {
+  function stop() {
     running = false;
+    mode = 'off';
     stopTickLoop();
-    if (mode !== 'ambient') { mode = 'ambient'; onHudUpdate = null; }
-    if (canvas.isConnected) canvas.remove();
+    onHudUpdate = null;
   }
 
-  // ---------- Secret-game control (used by setupSecretGame) ----------
   function beginPrompt(onUpdate) {
     onHudUpdate = onUpdate;
+    running = true;
     mode = 'prompt';
     paused = true;
+    resize();
     startCrossFormation();
-    draw();
-    if (!tickRunning) startTickLoop(); // gameplay needs ticking even under reduced-motion
+    startTickLoop();
     startRafLoop();
     onHudUpdate({ state: 'prompt' });
   }
@@ -1043,6 +695,7 @@ function createGridEngine() {
     let n = COUNTDOWN_SECONDS;
     onHudUpdate && onHudUpdate({ state: 'countdown', value: n });
     const step = () => {
+      if (mode !== 'countdown') return; // closed meanwhile
       n--;
       if (n > 0) {
         onHudUpdate && onHudUpdate({ state: 'countdown', value: n });
@@ -1066,263 +719,200 @@ function createGridEngine() {
     paused = true;
     draw();
     onHudUpdate && onHudUpdate({ state: 'gameover', result });
-    setTimeout(() => {
-      onHudUpdate = null;
-      startAmbientRound();
-    }, 2600);
-  }
-
-  function abortGame() {
-    onHudUpdate = null;
-    startAmbientRound();
   }
 
   function setPlayerDirection(dir) {
     pendingDir = dir;
   }
 
-  return {
-    show,
-    hide,
-    beginPrompt,
-    beginCountdown,
-    abortGame,
-    setPlayerDirection,
-    get mode() { return mode; },
-  };
+  return { canvas, beginPrompt, beginCountdown, stop, setPlayerDirection, get mode() { return mode; } };
 }
 
-function setupBackgroundToggle() {
-  const btn = document.getElementById('bgToggle');
-  if (!btn || !gridEngine) return;
+function setupGame() {
+  const button = document.getElementById('playBtn');
+  if (!button) return;
+  let engine = null;
+  let box = null;
+  let hud = null;
+  const KEYS = { w: 'up', a: 'left', s: 'down', d: 'right', arrowup: 'up', arrowleft: 'left', arrowdown: 'down', arrowright: 'right' };
 
-  function apply(on) {
-    if (on) gridEngine.show(); else gridEngine.hide();
-    btn.setAttribute('aria-pressed', String(on));
+  function render({ state, value, result }) {
+    const keys = 'Steer with WASD or the arrow keys. Esc closes the game.';
+    if (state === 'prompt') hud.textContent = 'Press any key to start. ' + keys;
+    else if (state === 'countdown') { hud.innerHTML = '<big></big>'; hud.firstChild.textContent = value; }
+    else if (state === 'playing') hud.textContent = ''; // nothing in the way of the arena
+    else hud.textContent = (result === 'won' ? 'You survived.' : 'You crashed.') + ' Press any key to play again, or Esc to close.';
   }
 
-  let saved = null;
-  try { saved = localStorage.getItem('tron'); } catch (e) {}
-  apply(saved !== 'off');
-
-  btn.addEventListener('click', () => {
-    if (btn.disabled) return;
-    const on = btn.getAttribute('aria-pressed') !== 'true';
-    apply(on);
-    try { localStorage.setItem('tron', on ? 'on' : 'off'); } catch (e) {}
-  });
-}
-
-// ===================== Secret playable light-cycle game =====================
-function setupSecretGame() {
-  const trigger = document.getElementById('secretTrigger');
-  if (!trigger || !gridEngine) return;
-
-  const bgToggleBtn = document.getElementById('bgToggle');
-  const hud = document.createElement('div');
-  hud.className = 'game-hud';
-  hud.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(hud);
-
-  let active = false;
-  let idleTimer = null;
-
-  // The "PRESS ANY BUTTON TO START" prompt used to just sit there
-  // blinking indefinitely if someone triggered it and then wandered off
-  // to read the page instead of playing -- no way for it to resolve
-  // itself short of a manual Escape press, which isn't obvious for an
-  // easter egg most people stumble into once. Auto-cancelling it after
-  // a stretch of no input (same cleanup path as pressing Escape) means
-  // it always settles back down on its own instead of nagging forever.
-  const IDLE_TIMEOUT_MS = 8000;
-
-  function clearIdleTimer() {
-    if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
-  }
-
-  function renderHud(state) {
-    if (state.state === 'prompt') {
-      hud.innerHTML = '<div class="game-hud-prompt">PRESS ANY BUTTON TO START</div>'
-        + '<div class="game-hud-hint">WASD TO MOVE &middot; ESC TO EXIT</div>';
-      hud.classList.add('visible');
-      clearIdleTimer();
-      idleTimer = setTimeout(() => {
-        if (gridEngine.mode === 'prompt') exitGame();
-      }, IDLE_TIMEOUT_MS);
-    } else if (state.state === 'countdown') {
-      clearIdleTimer();
-      hud.innerHTML = `<div class="game-hud-countdown">${state.value}</div>`;
-    } else if (state.state === 'playing') {
-      hud.innerHTML = '<div class="game-hud-hint">WASD TO MOVE &middot; ESC TO EXIT</div>';
-    } else if (state.state === 'gameover') {
-      clearIdleTimer();
-      const msg = state.result === 'won' ? 'YOU SURVIVED' : 'DERESOLVED';
-      hud.innerHTML = `<div class="game-hud-result">${msg}</div>`;
-      setTimeout(() => {
-        hud.classList.remove('visible');
-        active = false;
-        document.body.classList.remove('game-active');
-        if (bgToggleBtn) bgToggleBtn.disabled = false;
-        window.removeEventListener('keydown', onKey);
-      }, 2200);
-    }
-  }
-
-  function exitGame() {
-    clearIdleTimer();
-    active = false;
-    document.body.classList.remove('game-active');
-    if (bgToggleBtn) bgToggleBtn.disabled = false;
+  function close() {
+    engine.stop();
+    box.remove();
     window.removeEventListener('keydown', onKey);
-    hud.classList.remove('visible');
-    gridEngine.abortGame();
+    window.removeEventListener('resize', close);
+    button.focus();
   }
 
   function onKey(e) {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-
-    if (e.key === 'Escape') { exitGame(); return; }
-
-    if (gridEngine.mode === 'prompt') {
-      e.preventDefault(); // Space shouldn't scroll the page
-      gridEngine.beginCountdown();
-      return;
-    }
-
-    if (gridEngine.mode === 'playing') {
-      const map = { w: 'up', a: 'left', s: 'down', d: 'right' };
-      const dir = map[e.key.toLowerCase()];
-      if (dir) {
-        e.preventDefault();
-        gridEngine.setPlayerDirection(dir);
-      }
-    }
+    if (e.key === 'Escape') { close(); return; }
+    if (e.ctrlKey || e.altKey || e.metaKey) return; // leave browser shortcuts alone
+    e.preventDefault(); // Space and the arrows would scroll the page underneath
+    if (e.repeat) return;
+    if (engine.mode === 'prompt') engine.beginCountdown();
+    else if (engine.mode === 'gameover') engine.beginPrompt(render);
+    else if (KEYS[e.key.toLowerCase()]) engine.setPlayerDirection(KEYS[e.key.toLowerCase()]);
   }
 
-  trigger.addEventListener('click', () => {
-    if (active) { exitGame(); return; }
-    active = true;
-    trigger.blur(); // still focused, Space or Enter ("any button") would press it again and quit the game
-    // .game-active is what dims the main content during play (see style.css).
-    document.body.classList.add('game-active');
-
-    // The game runs on the light-cycle canvas, so switch it on if it's off.
-    if (bgToggleBtn && bgToggleBtn.getAttribute('aria-pressed') !== 'true') bgToggleBtn.click();
-
-    if (bgToggleBtn) bgToggleBtn.disabled = true; // no swapping backgrounds mid-game
+  button.addEventListener('click', () => {
+    engine = engine || createGridEngine();
+    box = document.createElement('div');
+    box.className = 'game';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Light-cycle game');
+    box.tabIndex = -1;
+    hud = document.createElement('div');
+    hud.className = 'game-hud';
+    hud.setAttribute('role', 'status');
+    const x = document.createElement('button');
+    x.className = 'plain-btn game-close';
+    x.type = 'button';
+    x.textContent = 'Close';
+    x.addEventListener('click', close);
+    box.append(engine.canvas, hud, x);
+    document.body.append(box);
+    box.focus();
     window.addEventListener('keydown', onKey);
-    gridEngine.beginPrompt(renderHud);
+    window.addEventListener('resize', close);
+    engine.beginPrompt(render);
   });
 }
 
-function setupBackgrounds() {
-  gridEngine = createGridEngine();
-  setupBackgroundToggle();
-  setupSecretGame();
-}
+// ===================== Light-cycles at the top of a page =====================
+// They ride the grid behind the heading and treat every [data-wall] element as a wall, so a trail
+// never crosses the words. The canvas is only as big as that band, and it stops when scrolled away.
+const CYCLE_COLORS = {
+  dark: ['#37f4ff', '#ff7a3d', '#5b8dff', '#37f4ff', '#ffb84d'],
+  light: ['#0a45d6', '#f05a00', '#0a45d6', '#00a3b8', '#f05a00'],
+};
 
-// ===================== Header scroll state =====================
-function setupHeaderScroll() {
-  const header = document.getElementById('siteHeader');
-  if (!header) return;
-  const onScroll = () => {
-    if (window.scrollY > 40) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
+function setupCycles() {
+  const canvas = document.querySelector('.cycles');
+  const button = document.getElementById('motionBtn');
+  if (!canvas || !button) return;
+  const CELL = 26; // the CSS grid's spacing
+  const TRAIL = 54;
+  const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  const ctx = canvas.getContext('2d');
+  const band = canvas.parentElement;
+  let cols = 0, rows = 0, walls = new Set(), bikes = [], timer = 0;
 
-// ===================== Scroll-spy nav =====================
-function setupScrollSpy() {
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.main-nav a');
-  if (!sections.length || !navLinks.length) return;
+  const on = (bike, x, y) => bike.trail.some((p) => p[0] === x && p[1] === y);
+  const free = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows && !walls.has(x + y * cols) && !bikes.some((b) => on(b, x, y));
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const id = entry.target.dataset.nav || entry.target.id; // a section can light another link (Featured -> PROJECTS)
-      const link = document.querySelector(`.main-nav a[data-nav="${id}"]`);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        navLinks.forEach((l) => l.classList.remove('active'));
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
-
-  sections.forEach((s) => observer.observe(s));
-}
-
-// ===================== Reveal on scroll =====================
-function setupReveal() {
-  const items = document.querySelectorAll('.reveal');
-  if (!items.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-
-        // Any [data-scramble] text inside (or on) this element decodes in
-        // via the same scramble-reveal used by the prescript demo.
-        const scrambleTargets = entry.target.hasAttribute('data-scramble')
-          ? [entry.target, ...entry.target.querySelectorAll('[data-scramble]')]
-          : [...entry.target.querySelectorAll('[data-scramble]')];
-        scrambleTargets.forEach((el) => scrambleText(el, el.textContent.trim()));
-
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px' }); // as soon as its top edge is in view, however tall it is
-
-  items.forEach((item) => observer.observe(item));
-}
-
-// ===================== Mobile nav toggle =====================
-function setupMobileNav() {
-  const toggle = document.getElementById('navToggle');
-  const nav = document.querySelector('.main-nav');
-  if (!toggle || !nav) return;
-
-  toggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
-  });
-
-  nav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => nav.classList.remove('open'));
-  });
-}
-
-// ===================== Placeholder link notice =====================
-function setupPlaceholderLinks() {
-  document.querySelectorAll('[data-placeholder]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      if (link.getAttribute('href') === '#') {
-        e.preventDefault();
-        const which = link.getAttribute('data-placeholder');
-        console.info(`[portfolio] Add your ${which} URL in index.html (data-placeholder="${which}").`);
-      }
-    });
-  });
-}
-
-// ===================== Active nav by current page =====================
-// Scroll-spy only fires on index.html (the only page with matching section ids).
-// On other pages, mark the nav link for the current page active instead.
-function setActiveNavByPage() {
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  const navLinks = document.querySelectorAll('.main-nav a');
-  if (!navLinks.length) return;
-
-  let key = null;
-  if (path.startsWith('project-') || path === 'projects.html') key = 'projects';
-
-  if (key) {
-    navLinks.forEach((l) => l.classList.remove('active'));
-    const link = document.querySelector(`.main-nav a[data-nav="${key}"]`);
-    if (link) link.classList.add('active');
+  function spawn(bike) {
+    bike.trail = [];
+    for (let tries = 0; tries < 80 && !bike.trail.length; tries++) {
+      const x = Math.floor(Math.random() * cols), y = Math.floor(Math.random() * rows);
+      if (free(x, y)) bike.trail = [[x, y]];
+    }
+    bike.dir = Math.floor(Math.random() * 4);
   }
+
+  function step() {
+    for (const bike of bikes) {
+      if (!bike.trail.length) { spawn(bike); continue; }
+      const [x, y] = bike.trail[bike.trail.length - 1];
+      const open = (d) => free(x + DIRS[d][0], y + DIRS[d][1]);
+      const sides = Math.random() < 0.5 ? [(bike.dir + 1) % 4, (bike.dir + 3) % 4] : [(bike.dir + 3) % 4, (bike.dir + 1) % 4];
+      let dir = bike.dir;
+      if (!open(dir) || Math.random() < 0.09) dir = sides.find(open) ?? dir;
+      if (!open(dir)) { bike.trail.splice(0, 2); continue; } // boxed in: the trail burns down, then it starts over
+      bike.dir = dir;
+      bike.trail.push([x + DIRS[dir][0], y + DIRS[dir][1]]);
+      if (bike.trail.length > TRAIL) bike.trail.shift();
+    }
+  }
+
+  function draw() {
+    const colors = CYCLE_COLORS[document.documentElement.dataset.theme] || CYCLE_COLORS.dark;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.lineWidth = 5;
+    bikes.forEach((bike, i) => {
+      if (bike.trail.length < 2) return;
+      const points = bike.trail.map(([x, y]) => [x * CELL + CELL / 2, y * CELL + CELL / 2]);
+      ctx.strokeStyle = ctx.fillStyle = colors[i];
+      ctx.beginPath();
+      points.forEach(([x, y]) => ctx.lineTo(x, y));
+      ctx.stroke();
+      const [hx, hy] = points[points.length - 1];
+      const [w, h] = bike.dir % 2 ? [13, 30] : [30, 13];
+      ctx.fillRect(hx - w / 2, hy - h / 2, w, h);
+    });
+  }
+
+  function layout() {
+    const box = band.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = box.width * scale;
+    canvas.height = box.height * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    cols = Math.floor(box.width / CELL); // whole cells only, so no bike rides half off the edge
+    rows = Math.floor(box.height / CELL);
+    walls = new Set();
+    band.querySelectorAll('[data-wall]').forEach((el) => {
+      const r = el.getBoundingClientRect(); // plus most of a cell of breathing room
+      for (let y = Math.floor((r.top - box.top) / CELL) - 1; y <= (r.bottom - box.top) / CELL + 0.5; y++) {
+        for (let x = Math.max(Math.floor((r.left - box.left) / CELL) - 1, 0); x <= (r.right - box.left) / CELL + 0.5 && x < cols; x++) walls.add(x + y * cols);
+      }
+    });
+    bikes = CYCLE_COLORS.dark.slice(0, box.width < 600 ? 3 : 5).map(() => ({ trail: [], dir: 0 }));
+    bikes.forEach(spawn);
+    for (let i = 0; i < 90; i++) step(); // already under way when the page opens
+    draw();
+  }
+
+  function play(yes) {
+    clearInterval(timer);
+    timer = yes ? setInterval(() => {
+      if (document.hidden || window.scrollY > band.offsetTop + band.offsetHeight) return;
+      step();
+      draw();
+    }, 70) : 0;
+    button.textContent = yes ? 'Pause motion' : 'Play motion';
+  }
+
+  button.addEventListener('click', () => {
+    play(!timer);
+    try { localStorage.setItem('motion', timer ? 'on' : 'off'); } catch (e) {}
+  });
+  window.addEventListener('themechange', draw);
+  let width = window.innerWidth;
+  window.addEventListener('resize', () => { // a phone's address bar changes only the height
+    if (window.innerWidth !== width) { width = window.innerWidth; layout(); }
+  });
+
+  let saved = null;
+  try { saved = localStorage.getItem('motion'); } catch (e) {}
+  document.fonts.ready.then(() => { // the walls depend on how wide the words are
+    layout();
+    play(saved ? saved === 'on' : !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  });
+}
+
+// ===================== Dark / light =====================
+// theme.js has already set data-theme before the first paint; this is the button.
+function setupTheme() {
+  const button = document.getElementById('themeBtn');
+  if (!button) return;
+  const root = document.documentElement;
+  const label = () => { button.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
+  label();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  });
 }
 
 // ===================== Prescript engine demo (project-beeper.html) =====================
@@ -2270,15 +1860,9 @@ function setupFooterYear() {
 
 // ===================== Init =====================
 document.addEventListener('DOMContentLoaded', () => {
-  setupBackgrounds();
-  runIntroSequence(); // home page, first visit only; every other load shows the page straight away
-  setupScrambleOnLoad();
-  setupHeaderScroll();
-  setupScrollSpy();
-  setupReveal();
-  setupMobileNav();
-  setupPlaceholderLinks();
-  setActiveNavByPage();
+  setupTheme();
+  setupCycles();
+  setupGame();
   setupDeviceScreens();
   setupPrescriptDemo();
   setupCoinFlip();

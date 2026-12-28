@@ -18,44 +18,42 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=Saira:wdth,wght@112,700&amp;display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 </head>
 <body>
 
-<div class="grid-bg" aria-hidden="true"></div>
-
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
-    <nav class="main-nav">
-      <a href="index.html#about" data-nav="about">ABOUT</a>
-      <a href="projects.html" data-nav="projects">PROJECTS</a>
-      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="main-nav" aria-label="Main">
+      <a class="home" href="index.html">Garrett H.</a>
+      <a href="index.html#about">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="index.html#skills">Skills</a>
     </nav>
-    <div class="header-actions">
-      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
-        <span class="bg-toggle-dot"></span>TRON
-      </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="plain-btn" id="themeBtn" type="button">Light mode</button>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-  <section class="page-banner">
-    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
-    <p class="breadcrumb"><a href="index.html">HOME</a> // <a href="projects.html">PROJECTS</a> // <a href="project-minecraft-mods.html">MINECRAFT MODS</a> // CUBES</p>
-    <h1 class="page-title">Cubes</h1>
-    <p class="page-desc">Cubes fall into the world. Hold still, take one in, and its power is yours. A Minecraft mod with 32 cubes and 191 moves.</p>
+  <section class="banner" aria-label="Introduction">
+    <canvas class="cycles" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="banner-text" data-wall>
+        <a class="up" href="project-minecraft-mods.html">&larr; Minecraft Mods</a>
+        <h1>Cubes</h1>
+        <p>Cubes fall into the world. Hold still, take one in, and its power is yours. A Minecraft mod with 32 cubes and 191 moves.</p>
+      </div>
+    </div>
+    <button class="plain-btn motion-btn" id="motionBtn" type="button" data-wall>Pause motion</button>
   </section>
 
-  <section class="section section--first">
-    <div class="section-inner">
+  <section class="section">
+    <div class="wrap">
 
       <div class="case-section">
         <h2>How it plays</h2>
@@ -818,7 +816,7 @@
           </div>
         </div>
         <p>The code is private for now. I'm happy to walk through it or give a live demo in an interview.</p>
-        <div class="hero-actions hero-actions--start"><a href="project-minecraft-mods.html" class="btn btn-primary">THE OTHER MODS</a><a href="projects.html" class="btn btn-ghost">ALL PROJECTS</a></div>
+        <div class="actions"><a href="project-minecraft-mods.html" class="btn">The other mods</a><a href="projects.html" class="btn btn-ghost">All projects</a></div>
       </div>
 
     </div>
@@ -827,7 +825,10 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+  <div class="wrap">
+    <p>&copy; <span id="year"></span> Garrett H.</p>
+    <button class="plain-btn" id="playBtn" type="button">Play the light-cycle game</button>
+  </div>
 </footer>
 
 <script src="script.js"></script>
