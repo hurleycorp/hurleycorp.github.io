@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Projects // Garrett H.</title>
+<meta name="description" content="Projects by Garrett H.: hands-on cybersecurity and embedded systems builds.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Garrett H.">
+<meta property="og:title" content="Projects // Garrett H.">
+<meta property="og:description" content="Projects by Garrett H.: hands-on cybersecurity and embedded systems builds.">
+<meta property="og:url" content="https://hurleycorp.github.io/projects.html">
+<meta property="og:image" content="https://hurleycorp.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
+    <nav class="main-nav">
+      <a href="index.html#about" data-nav="about">ABOUT</a>
+      <a href="projects.html" data-nav="projects">PROJECTS</a>
+      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
+        <span class="bg-toggle-dot"></span>TRON
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
+    <p class="breadcrumb"><a href="index.html">HOME</a> // PROJECTS</p>
+    <h1 class="page-title">Projects</h1>
+    <p class="page-desc">Security work, apps I use every day, hardware and game mods. Each one opens a full write-up.</p>
+  </section>
+
+  <section class="section section--first">
+    <div class="section-inner">
+      <h2 class="work-heading">Security and IT</h2>
+      <div class="work-grid work-grid--2">
+        <a href="project-capstone.html" class="work-card">
+          <img src="assets/thumbs/capstone.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Cybersecurity Capstone</h3>
+            <p>A semester of red versus blue across about 40 VMs: Active Directory, Graylog, a prompt-injection attack and real incident response.</p>
+            <span class="work-card-tags">Active Directory, Graylog, Proxmox</span>
+          </div>
+        </a>
+        <a href="project-security-audit.html" class="work-card">
+          <img src="assets/thumbs/security-audit.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Site Security Audit</h3>
+            <p>A test suite that attacks this website: headers, exposed files, clickjacking, XSS. It finds real problems and says so.</p>
+            <span class="work-card-tags">Playwright, JavaScript</span>
+          </div>
+        </a>
+        <a href="project-password-checkup.html" class="work-card">
+          <img src="assets/thumbs/password-checkup.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Password Checkup</h3>
+            <p>Password strength, crack-time estimates and a breach check that never sends your password anywhere.</p>
+            <span class="work-card-tags">JavaScript, k-anonymity</span>
+          </div>
+        </a>
+        <a href="project-security-toolbox.html" class="work-card">
+          <img src="assets/thumbs/security-toolbox.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Security Toolbox</h3>
+            <p>A subnet calculator and a JWT decoder that points out what is wrong with the token.</p>
+            <span class="work-card-tags">JavaScript, networking</span>
+          </div>
+        </a>
+      </div>
+
+      <h2 class="work-heading">Apps, hardware and mods</h2>
+      <div class="work-grid">
+        <a href="project-beeper.html" class="work-card">
+          <img src="assets/thumbs/beeper.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Beeper</h3>
+            <p>A handheld gadget built from bare parts, with its own firmware. There is a working copy you can try in the browser.</p>
+            <span class="work-card-tags">C++, ESP32, electronics</span>
+          </div>
+        </a>
+        <a href="project-minecraft-mods.html" class="work-card">
+          <img src="assets/thumbs/minecraft-mods.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Minecraft Mods</h3>
+            <p>Turn into a werewolf, stop time, or carry one of 32 elemental cubes. Three mods where the animation comes first.</p>
+            <span class="work-card-tags">Java, Fabric, rendering</span>
+          </div>
+        </a>
+        <a href="project-voice-grid.html" class="work-card">
+          <img src="assets/thumbs/voice-grid.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Voice Grid</h3>
+            <p>A private voice journal. Talk, and it is transcribed on my own PC. The phone app keeps working offline.</p>
+            <span class="work-card-tags">Electron, Whisper, service workers</span>
+          </div>
+        </a>
+        <a href="project-gpd-home.html" class="work-card">
+          <img src="assets/thumbs/gpd-home.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>GPD Home</h3>
+            <p>A tiny laptop turned into a smart home screen and home server, with a voice assistant that listens on the device.</p>
+            <span class="work-card-tags">Linux, Electron, speech recognition</span>
+          </div>
+        </a>
+        <a href="project-chrysalis.html" class="work-card">
+          <img src="assets/thumbs/chrysalis.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Chrysalis</h3>
+            <p>A desktop companion for Warframe: live timers, crafting trees for 816 items, market prices and an in-game overlay.</p>
+            <span class="work-card-tags">Electron, OCR, APIs</span>
+          </div>
+        </a>
+        <a href="project-edge-bar.html" class="work-card">
+          <img src="assets/thumbs/edge-bar.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Edge Bar</h3>
+            <p>Push the mouse to the top of the screen and a dashboard slides down: tasks, notes, PC stats, music, calendar.</p>
+            <span class="work-card-tags">Electron, PowerShell, Windows</span>
+          </div>
+        </a>
+        <a href="project-recipe-journal.html" class="work-card">
+          <img src="assets/thumbs/recipe-journal.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Recipe Journal</h3>
+            <p>Paste a link and get a clean recipe with the amounts written into each step. Scaling, meal plans, shopping lists.</p>
+            <span class="work-card-tags">Node.js, PWA, no dependencies</span>
+          </div>
+        </a>
+        <a href="project-asl-course.html" class="work-card">
+          <img src="assets/thumbs/asl-course.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>ASL Course</h3>
+            <p>A 71-week American Sign Language course I am building to teach myself, with quizzes that remember what I miss.</p>
+            <span class="work-card-tags">TypeScript, SQLite, PWA</span>
+          </div>
+        </a>
+        <a href="project-blackjack.html" class="work-card">
+          <img src="assets/thumbs/blackjack.webp" alt="" width="720" height="450" loading="lazy">
+          <div class="work-card-body">
+            <h3>Python Blackjack</h3>
+            <p>A casino-rules blackjack engine written from scratch: splits, insurance, surrender. Play it in the browser.</p>
+            <span class="work-card-tags">Python, JavaScript</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

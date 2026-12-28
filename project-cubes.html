@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Cubes // Garrett H.</title>
+<meta name="description" content="Cubes: a Minecraft mod with 32 elemental cubes and 191 moves, each one shown in a short film.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Garrett H.">
+<meta property="og:title" content="Cubes // Garrett H.">
+<meta property="og:description" content="Cubes: a Minecraft mod with 32 elemental cubes and 191 moves, each one shown in a short film.">
+<meta property="og:url" content="https://hurleycorp.github.io/project-cubes.html">
+<meta property="og:image" content="https://hurleycorp.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
+    <nav class="main-nav">
+      <a href="index.html#about" data-nav="about">ABOUT</a>
+      <a href="projects.html" data-nav="projects">PROJECTS</a>
+      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
+        <span class="bg-toggle-dot"></span>TRON
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
+    <p class="breadcrumb"><a href="index.html">HOME</a> // <a href="projects.html">PROJECTS</a> // <a href="project-minecraft-mods.html">MINECRAFT MODS</a> // CUBES</p>
+    <h1 class="page-title">Cubes</h1>
+    <p class="page-desc">Cubes fall into the world. Hold still, take one in, and its power is yours. A Minecraft mod with 32 cubes and 191 moves.</p>
+  </section>
+
+  <section class="section section--first">
+    <div class="section-inner">
+
+      <div class="case-section">
+        <h2>How it plays</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Finding a cube</h3>
+            <p>Now and then a cube falls from the sky, and the chat says which way. Right-click it and hold still for ten seconds. Get pushed or walk off, and it breaks away.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Using it</h3>
+            <p>Wake your cube and its moves take over your number keys. Hold a key to wind the move up. Moves cost wind, which comes back fastest on the ground.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Cubes react</h3>
+            <p>A hit leaves a trace for six seconds. Hit again with a cube that goes with it and the two set each other off: water and ice freeze, fire and water make steam.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Rivals</h3>
+            <p>Somebody else may reach a cube first. Stop them in time, or the cube is theirs and you have to beat them for it. Beaten, they can join you.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Growing stronger</h3>
+            <p>Cubes grow in five steps as you get through the game, and you can carry up to three. From the second step, each does something useful on its own.</p>
+          </div>
+          <div class="feature-card">
+            <h3>The Origin</h3>
+            <p>The boss: a great stone cube that rolls, opens and turns the other cubes&#39; powers on you, in an arena above the clouds. Only a cube can hurt it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-section">
+        <h2>All 32 cubes</h2>
+        <p>Point at a picture to play it, or tap it on a phone. Open the moves to see what each one does, and press a name to watch it.</p>
+        <div class="cube-grid">
+        <article class="cube" id="bound">
+          <div class="cube-film">
+            <img src="assets/cubes/bound.webp" alt="Bound: Bounding Burst" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Bounding Burst"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Bound</h3>
+            <p>The acrobat. You kick off the air itself.</p>
+            <details>
+              <summary>5 moves</summary>
+              <p class="cube-own">With this cube awake, no fall can hurt you, from any height.</p>
+              <ul>
+              <li><button type="button" data-film="kick" aria-pressed="false">Bound</button><span>Kick off the air and shoot up and onward. Do it again and again, for as long as you have wind.</span></li>
+              <li><button type="button" data-film="super" aria-pressed="false">Super Bound</button><span>Fast flight straight where you look, in one long burst.</span></li>
+              <li><button type="button" data-film="burst" aria-pressed="true">Bounding Burst</button><span>Strike the ground, and a ring of air runs out along it every way and throws back everyone it meets.</span></li>
+              <li><button type="button" data-film="thrust" aria-pressed="false">Bound Thruster</button><span>Punch the air, and the punch keeps going: a blast straight ahead of you.</span></li>
+              <li><button type="button" data-film="spring" aria-pressed="false">Bound Spring</button><span>The ground springs you high up, and the shock throws whoever stood near.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="gravity">
+          <div class="cube-film">
+            <img src="assets/cubes/gravity.webp" alt="Gravity: Black Hole" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Black Hole"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Gravity</h3>
+            <p>You decide what is heavy and what is not.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Blows push you only half as far. Your weight is yours to give.</p>
+              <ul>
+              <li><button type="button" data-film="float" aria-pressed="false">Gravity Float</button><span>Hold it and you weigh nothing. You keep drifting the way you were going.</span></li>
+              <li><button type="button" data-film="push" aria-pressed="false">Gravity Push</button><span>Shove everything in front of you away, hard.</span></li>
+              <li><button type="button" data-film="pull" aria-pressed="false">Gravity Pull</button><span>Drag everything in front of you to your feet.</span></li>
+              <li><button type="button" data-film="fall" aria-pressed="false">Gravity Fall</button><span>Around you everything comes down and stays down, as if it weighed ten times as much.</span></li>
+              <li><button type="button" data-film="scatter" aria-pressed="false">Gravity Scatter</button><span>Fling everything around you apart, all at once.</span></li>
+              <li><button type="button" data-film="hole" aria-pressed="true">Black Hole</button><span>A black hole opens ahead of you and pulls everything in. Then it closes and throws it all back out.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="dark">
+          <div class="cube-film">
+            <img src="assets/cubes/dark.webp" alt="Dark: Dark Aura" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Dark Aura"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Dark</h3>
+            <p>You step through nowhere, and your shadows fight.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">You go where nobody can follow. Your steps, your tears in the air and your shadows are all ways through the same dark.</p>
+              <ul>
+              <li><button type="button" data-film="step" aria-pressed="false">Shadow Step</button><span>Step out of the world and in again further along, the way you are going.</span></li>
+              <li><button type="button" data-film="rend" aria-pressed="false">Dark Rend</button><span>Tear the air open, here and further on. Whoever walks into one end comes out of the other.</span></li>
+              <li><button type="button" data-film="aura" aria-pressed="true">Dark Aura</button><span>Black flames stand on you. You hit harder, move faster and burn whoever comes close.</span></li>
+              <li><button type="button" data-film="thoughts" aria-pressed="false">Dark Thoughts</button><span>Copies of you rise from the ground, go for your foe, and fade.</span></li>
+              <li><button type="button" data-film="spiral" aria-pressed="false">Dark Spiral</button><span>Two black suns circle each other on their way out, then crash together.</span></li>
+              <li><button type="button" data-film="seep" aria-pressed="false">Dark Path</button><span>Darkness runs along the ground ahead of you and hurts whoever stands on it.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="nova">
+          <div class="cube-film">
+            <img src="assets/cubes/nova.webp" alt="Nova: Nova Ray" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Nova Ray"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Nova</h3>
+            <p>A star that goes off in your hands, bright and loud.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Whoever your small stars hit glows, so you can see where they went.</p>
+              <ul>
+              <li><button type="button" data-film="leap" aria-pressed="false">Comet</button><span>Stop in midair and gather into a star. Let go, and you shoot off like a comet where you look.</span></li>
+              <li><button type="button" data-film="shot" aria-pressed="false">Nova Shot</button><span>Throw small stars from your fists, one after another, for as long as you hold it.</span></li>
+              <li><button type="button" data-film="ray" aria-pressed="true">Nova Ray</button><span>A beam of light goes out where you look.</span></li>
+              <li><button type="button" data-film="palm" aria-pressed="false">Nova Palm</button><span>A plate of light flies off on its edge and cuts through whoever is in its way.</span></li>
+              <li><button type="button" data-film="dais" aria-pressed="false">Nova Step</button><span>A plate of light rises under you, and you can stand on it.</span></li>
+              <li><button type="button" data-film="nova" aria-pressed="false">Nova Burst</button><span>A star dies. It falls in on itself and pulls everyone with it, and then it bursts.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="heart">
+          <div class="cube-film">
+            <img src="assets/cubes/heart.webp" alt="Heart: Lovely Heal" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Lovely Heal"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Heart</h3>
+            <p>The winged one, who heals friends and charms foes.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Lovebug, a little companion, keeps to your shoulder. It shoots at whoever you fight and looks after you.</p>
+              <ul>
+              <li><button type="button" data-film="flap" aria-pressed="false">Heart Wings</button><span>Beat your wings. Hold to glide, or hold and walk forward to fly where you look.</span></li>
+              <li><button type="button" data-film="crush" aria-pressed="false">Heart Shot</button><span>A big heart flies off, finds its target by itself and bursts.</span></li>
+              <li><button type="button" data-film="ride" aria-pressed="false">Heart Rider</button><span>A flying heart to sit on: one seat with a tap, four if you wind it up.</span></li>
+              <li><button type="button" data-film="mend" aria-pressed="true">Lovely Heal</button><span>A great heart beats where you put it, and every beat heals those around it.</span></li>
+              <li><button type="button" data-film="barrage" aria-pressed="false">Heart Blaster</button><span>A stream of little hearts flies from behind your shoulders.</span></li>
+              <li><button type="button" data-film="hearts" aria-pressed="false">Burst of Hearts</button><span>Eight hearts burst out every way at once, and you are healed.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="sun">
+          <div class="cube-film">
+            <img src="assets/cubes/sun.webp" alt="Sun: Sun Shot" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Sun Shot"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Sun</h3>
+            <p>You throw suns, and in the end you are one.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">What has died and still walks fears you most: your suns hurt the undead more. Meat that lies on the ground near them cooks.</p>
+              <ul>
+              <li><button type="button" data-film="flare" aria-pressed="false">Sun Dash</button><span>Turn into a ball of fire and rush up and forward.</span></li>
+              <li><button type="button" data-film="orb" aria-pressed="true">Sun Shot</button><span>Throw a sun that bursts where it lands.</span></li>
+              <li><button type="button" data-film="bullet" aria-pressed="false">Sun Bullet</button><span>Bolts of sunlight, one after another while you hold it. They go right through whoever they hit.</span></li>
+              <li><button type="button" data-film="chaser" aria-pressed="false">Sun Chaser</button><span>A small sun hangs over your head and shoots at whoever comes near.</span></li>
+              <li><button type="button" data-film="twin" aria-pressed="false">Sun Expander</button><span>A slow sun goes out and grows. At the end it splits in two, and both come back to you.</span></li>
+              <li><button type="button" data-film="noon" aria-pressed="false">Sun Burst</button><span>You become the sun. It bursts out of you, and for a while the ground around burns like noon.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="crystal">
+          <div class="cube-film">
+            <img src="assets/cubes/crystal.webp" alt="Crystal: Ascended Rain" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Ascended Rain"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Crystal</h3>
+            <p>Everything you throw sticks, and then it shatters.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">After you hang from your chain or let go of it, a hard landing hurts only half as much.</p>
+              <ul>
+              <li><button type="button" data-film="hook" aria-pressed="false">Crystal Chain</button><span>Throw a crystal chain, and it hauls you to where it hits. Hold to hang from a wall.</span></li>
+              <li><button type="button" data-film="triple" aria-pressed="false">Triple Shot</button><span>Three crystals at once. Each one strikes and jumps on to somebody else.</span></li>
+              <li><button type="button" data-film="volley" aria-pressed="false">Crystal Burst</button><span>A ring of crystals flies out and sticks in whatever it hits. A moment later all of them go off.</span></li>
+              <li><button type="button" data-film="geode" aria-pressed="false">Crystallized Sphere</button><span>A ball of crystal rolls over the ground and leaves a hedge of crystals standing behind it.</span></li>
+              <li><button type="button" data-film="crown" aria-pressed="false">Crystal Crown</button><span>A crown over your head sends light at foes, and its points jump in the way of blows.</span></li>
+              <li><button type="button" data-film="rain" aria-pressed="true">Ascended Rain</button><span>Pillars of crystal fall from the sky where you point. The last one is the great one.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="water">
+          <div class="cube-film">
+            <img src="assets/cubes/water.webp" alt="Water: Geyser" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Geyser"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Water</h3>
+            <p>It takes hold of things and carries them off.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">You breathe under water and swim like a dolphin, and fire on you goes out.</p>
+              <ul>
+              <li><button type="button" data-film="surf" aria-pressed="false">Wave Rider</button><span>A wave comes up under you, and you ride it for as long as you hold.</span></li>
+              <li><button type="button" data-film="globe" aria-pressed="false">Water Ball</button><span>Throw a ball of water. Wound up far enough, whoever it hits ends up inside it.</span></li>
+              <li><button type="button" data-film="serpent" aria-pressed="false">Sea Serpent</button><span>A sea serpent leaps out of one pool and down into the next, up to three times.</span></li>
+              <li><button type="button" data-film="geyser" aria-pressed="true">Geyser</button><span>The water turns in a ring where you aim, then shoots up with everyone in it.</span></li>
+              <li><button type="button" data-film="well" aria-pressed="false">Healing Spring</button><span>A spring runs where you stand and heals you for about ten seconds.</span></li>
+              <li><button type="button" data-film="tide" aria-pressed="false">Tidal Wave</button><span>A great wave runs out from you every way at once.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="earth">
+          <div class="cube-film">
+            <img src="assets/cubes/earth.webp" alt="Earth: Stone Rush" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Stone Rush"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Earth</h3>
+            <p>Slow to start, and then nothing stops you.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">You dig fast, blows barely move you on the ground, and when you land from high up it is the others who get hurt.</p>
+              <ul>
+              <li><button type="button" data-film="vault" aria-pressed="false">Climb and Dive</button><span>Hold it at a wall to climb and vault over the top. With no wall, dive and shake the ground.</span></li>
+              <li><button type="button" data-film="boulder" aria-pressed="false">Boulder Shot</button><span>Throw a boulder. It is as heavy as it looks.</span></li>
+              <li><button type="button" data-film="ridge" aria-pressed="true">Stone Rush</button><span>Teeth of stone come up one after another in a line away from you.</span></li>
+              <li><button type="button" data-film="henge" aria-pressed="false">Boulder Burst</button><span>Sixteen boulders lift off and roll out around you in two rings that turn against each other.</span></li>
+              <li><button type="button" data-film="mire" aria-pressed="false">Mud Burst</button><span>Mud spreads around you and holds on to whoever walks in.</span></li>
+              <li><button type="button" data-film="siege" aria-pressed="false">Earth Launcher</button><span>Stones gather in a great fan behind you, then fly one by one where you look.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="fire">
+          <div class="cube-film">
+            <img src="assets/cubes/fire.webp" alt="Fire: Flame Explosion" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Flame Explosion"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Fire</h3>
+            <p>The phoenix. You don't die the first time.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Fire can't hurt you, and you run faster while a foe burns nearby. Once in ten minutes you rise from your ashes instead of dying.</p>
+              <ul>
+              <li><button type="button" data-film="phoenix" aria-pressed="false">Phoenix Flight</button><span>Wings of fire open, and you fly where you look for as long as you hold.</span></li>
+              <li><button type="button" data-film="fireball" aria-pressed="false">Fire Ball</button><span>Throw a fireball. It swings out to one side and comes in on its target.</span></li>
+              <li><button type="button" data-film="erupt" aria-pressed="true">Flame Explosion</button><span>A spark runs along the ground to where you look, and there the flames go up.</span></li>
+              <li><button type="button" data-film="fist" aria-pressed="false">Fire Fist</button><span>A fist of fire flies out and strikes.</span></li>
+              <li><button type="button" data-film="roar" aria-pressed="false">Fire Blast</button><span>A roaring fire rolls out, takes the first ones it meets along, and goes off with them.</span></li>
+              <li><button type="button" data-film="pyre" aria-pressed="false">Fire Beam</button><span>A beam comes down out of the sky and goes where you look. In the end it explodes.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="snow">
+          <div class="cube-film">
+            <img src="assets/cubes/snow.webp" alt="Snow: Snowball Launchers" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Snowball Launchers"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Snow</h3>
+            <p>It's all a game: you throw, you roll and you build.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">The cold does nothing to you. You are faster in cold places, and standing on snow heals you.</p>
+              <ul>
+              <li><button type="button" data-film="glide" aria-pressed="false">Snowball Roll</button><span>Roll up into a snowball and roll where you look. You grow, and bowl over whoever you hit.</span></li>
+              <li><button type="button" data-film="flurry" aria-pressed="false">Snow Volley</button><span>Throw one to five snowballs. Even you don't know how many.</span></li>
+              <li><button type="button" data-film="snowball" aria-pressed="false">Snow Blast</button><span>A big snowball rolls off, grows on the way, and takes whoever it hits along.</span></li>
+              <li><button type="button" data-film="spread" aria-pressed="false">Snow Spread</button><span>Eight snowballs fly in a wide fan.</span></li>
+              <li><button type="button" data-film="snowmen" aria-pressed="true">Snowball Launchers</button><span>Three snowmen stand up around you and throw snowballs at your foes.</span></li>
+              <li><button type="button" data-film="whiteout" aria-pressed="false">Whiteout</button><span>A snowstorm turns around you and goes where you go.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="ice">
+          <div class="cube-film">
+            <img src="assets/cubes/ice.webp" alt="Ice: Ice Shield" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Ice Shield"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Ice</h3>
+            <p>Still and sharp. It freezes, and then it breaks.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Water freezes under your feet and carries you. Sneak to stop that. The cold does nothing to you.</p>
+              <ul>
+              <li><button type="button" data-film="mirror" aria-pressed="false">Skates</button><span>Drop onto skates and shoot off, turning where you look. A copy of you in ice stays behind.</span></li>
+              <li><button type="button" data-film="blade" aria-pressed="false">Ice Blade</button><span>A spinning blade of ice flies out on its edge and cuts through everyone.</span></li>
+              <li><button type="button" data-film="frost" aria-pressed="false">Ice Explosion</button><span>A layer of ice spreads from your feet over the ground.</span></li>
+              <li><button type="button" data-film="aegis" aria-pressed="true">Ice Shield</button><span>A shield of ice closes around you and takes the blows for you and friends inside.</span></li>
+              <li><button type="button" data-film="chain" aria-pressed="false">Ice Boulder Roll</button><span>Balls of spiked ice come up in a line, each bigger than the last.</span></li>
+              <li><button type="button" data-film="spikes" aria-pressed="false">Ice Burst</button><span>You stand in a ball of spikes that turns and grows.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="ether">
+          <div class="cube-film">
+            <img src="assets/cubes/ether.webp" alt="Ether: Ether Knight" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Ether Knight"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Ether</h3>
+            <p>A spirit that fights with swords.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Whoever you touch is marked for five seconds, and your swords find the marked by themselves. You are very fast when you sprint.</p>
+              <ul>
+              <li><button type="button" data-film="wraith" aria-pressed="false">Phase</button><span>Turn into a spirit and pass through walls, floors and creatures where you look.</span></li>
+              <li><button type="button" data-film="knife" aria-pressed="false">Ether Knife</button><span>Throw a knife of light. From behind it hurts much more.</span></li>
+              <li><button type="button" data-film="wisp" aria-pressed="false">Ether Blast</button><span>A ghost flies out and bursts into small wisps, and each looks for somebody.</span></li>
+              <li><button type="button" data-film="claymore" aria-pressed="false">Ether Drop</button><span>A great sword falls from the sky and stays standing.</span></li>
+              <li><button type="button" data-film="swarm" aria-pressed="false">Ether Barrage</button><span>Seven swords open behind your back like a fan, then fly off one after another.</span></li>
+              <li><button type="button" data-film="knight" aria-pressed="true">Ether Knight</button><span>A spectral knight rises and strikes three times. The last is the great blow.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="metal">
+          <div class="cube-film">
+            <img src="assets/cubes/metal.webp" alt="Metal: Metal Spears" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Metal Spears"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Metal</h3>
+            <p>Heavy as iron, and what you throw comes back.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">With your feet on the ground your skin is iron and takes part of every blow. Things on the ground nearby come to you.</p>
+              <ul>
+              <li><button type="button" data-film="plate" aria-pressed="false">Steel Board</button><span>A steel plate slides under your feet, and you ride it level for as long as you hold.</span></li>
+              <li><button type="button" data-film="cannon" aria-pressed="false">Blast of Metal</button><span>A steel ball flies out and bursts. Its pieces hang there, then fly back to you.</span></li>
+              <li><button type="button" data-film="gauntlet" aria-pressed="false">Metal Fist</button><span>A steel fist on a chain strikes and hauls back what it caught.</span></li>
+              <li><button type="button" data-film="bulwark" aria-pressed="false">Wall of Metal</button><span>A wall of steel stops foes and sends shots back where they came from.</span></li>
+              <li><button type="button" data-film="columns" aria-pressed="false">Metal Pillars</button><span>Nine steel pillars shoot up in three rows, each higher than the last.</span></li>
+              <li><button type="button" data-film="lances" aria-pressed="true">Metal Spears</button><span>Spears rain down where you point. The last is a great one, and lightning runs through them.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="dream">
+          <div class="cube-film">
+            <img src="assets/cubes/dream.webp" alt="Dream: Nightmare Realm" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Nightmare Realm"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Dream</h3>
+            <p>It puts the world to sleep and walks on clouds.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Your blows are soft but strange: once and they are drowsy, twice and they sleep until something wakes them.</p>
+              <ul>
+              <li><button type="button" data-film="cloud" aria-pressed="false">Cloud Step</button><span>Clouds come under your feet, and you walk on the air for as long as you hold.</span></li>
+              <li><button type="button" data-film="pillow" aria-pressed="false">Pillow Fight</button><span>Throw a pillow. One hit makes them drowsy, a second one sends them to sleep.</span></li>
+              <li><button type="button" data-film="lullaby" aria-pressed="false">Lullaby</button><span>A lullaby goes out around you and makes everyone who hears it drowsy.</span></li>
+              <li><button type="button" data-film="door" aria-pressed="false">Floating Door</button><span>Stand a dream door on the ground. With two of them, walk into one and out of the other.</span></li>
+              <li><button type="button" data-film="daydream" aria-pressed="false">Daydream</button><span>For about three seconds you are somewhere else, and nothing can touch you.</span></li>
+              <li><button type="button" data-film="nightmare" aria-pressed="true">Nightmare Realm</button><span>Everyone near you falls into your own nightmare, among islands in the air.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="mirror">
+          <div class="cube-film">
+            <img src="assets/cubes/mirror.webp" alt="Mirror: Hall of Mirrors" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Hall of Mirrors"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Mirror</h3>
+            <p>Glass, and who is behind it.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Now and then an arrow glances off you, as if off a pane of glass.</p>
+              <ul>
+              <li><button type="button" data-film="glass" aria-pressed="false">Looking Glass</button><span>Stand a looking glass in front of you. With two of them, walk into one and out of the other.</span></li>
+              <li><button type="button" data-film="shard" aria-pressed="false">Shard</button><span>Throw shards of glass.</span></li>
+              <li><button type="button" data-film="reflect" aria-pressed="false">Reflect</button><span>Hold up a pane that sends back whatever is thrown or swung at you.</span></li>
+              <li><button type="button" data-film="double" aria-pressed="false">Doppelganger</button><span>Your reflection steps out behind your foe, copies all you do and answers each of your blows.</span></li>
+              <li><button type="button" data-film="hall" aria-pressed="true">Hall of Mirrors</button><span>Mirrors rise around you. Nobody can tell which one is you, and nobody gets out.</span></li>
+              <li><button type="button" data-film="shatter" aria-pressed="false">Shatter</button><span>The world itself cracks and shatters around you. Foes are hurt, slowed and weakened.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="music">
+          <div class="cube-film">
+            <img src="assets/cubes/music.webp" alt="Music: Bass Drop" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Bass Drop"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Music</h3>
+            <p>Everything is stronger on the beat.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">The metronome by your moves swings to the beat. Note blocks and jukeboxes nearby give you wind.</p>
+              <ul>
+              <li><button type="button" data-film="wave" aria-pressed="false">Wave Rider</button><span>Ride a wave of sound. Tap jump on the beat, and every note in a row makes you faster.</span></li>
+              <li><button type="button" data-film="note" aria-pressed="false">Note</button><span>Shoot a note at whoever you aim at.</span></li>
+              <li><button type="button" data-film="bass" aria-pressed="true">Bass Drop</button><span>Wind it up and let it drop: three waves run along the ground. The last throws them up.</span></li>
+              <li><button type="button" data-film="chord" aria-pressed="false">Power Chord</button><span>Three walls of sound go out in front of you, push foes back and turn arrows round.</span></li>
+              <li><button type="button" data-film="encore" aria-pressed="false">Encore</button><span>Your last few moves play again by themselves, one on every beat.</span></li>
+              <li><button type="button" data-film="orchestra" aria-pressed="false">Full Orchestra</button><span>An orchestra rises behind you and plays: drums, horns, strings, a silence, the last chord.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="puppet">
+          <div class="cube-film">
+            <img src="assets/cubes/puppet.webp" alt="Puppet: Puppet Army" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Puppet Army"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Puppet</h3>
+            <p>You hold the strings of everyone here.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">When you fall from high up, a thread catches you and takes half of it.</p>
+              <ul>
+              <li><button type="button" data-film="thread" aria-pressed="false">Web Line</button><span>Shoot a thread. Hold it on a block and it hauls you there. Let go and you fly on.</span></li>
+              <li><button type="button" data-film="snag" aria-pressed="false">Snag</button><span>A thread catches one foe and yanks them toward you.</span></li>
+              <li><button type="button" data-film="tangle" aria-pressed="false">Tether</button><span>Tie up to six foes together. What hurts one of them hurts them all.</span></li>
+              <li><button type="button" data-film="marionette" aria-pressed="false">Possess</button><span>Take over a creature and use its own attacks. A player gets free after ten seconds.</span></li>
+              <li><button type="button" data-film="snip" aria-pressed="false">Cut Strings</button><span>Cut all your threads at once. Whoever hung on them is hurt and drops.</span></li>
+              <li><button type="button" data-film="grand" aria-pressed="true">Puppet Army</button><span>Up to eight creatures around you hang on your strings. When you swing, they all swing.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="astral">
+          <div class="cube-film">
+            <img src="assets/cubes/astral.webp" alt="Astral: Zodiac" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Zodiac"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Astral</h3>
+            <p>Set stars in the world and step from one to the next.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Under an open sky at night your stars last twice as long and your wind comes back faster.</p>
+              <ul>
+              <li><button type="button" data-film="transit" aria-pressed="false">Star Step</button><span>Step to the star nearest where you look, straight through walls. You hang there a moment.</span></li>
+              <li><button type="button" data-film="mark" aria-pressed="false">Mark</button><span>Throw a star. It sticks to a block, to a creature, or in the open air.</span></li>
+              <li><button type="button" data-film="constellation" aria-pressed="false">Constellation</button><span>The lines between your stars flare up and cut whoever stands on them.</span></li>
+              <li><button type="button" data-film="waystar" aria-pressed="false">Waystar</button><span>Plant a gold star where you stand. Press again from up to 256 blocks away to come home to it.</span></li>
+              <li><button type="button" data-film="run" aria-pressed="false">Star Run</button><span>Flash along all your stars in order and slash at each one. Nothing can hit you on the way.</span></li>
+              <li><button type="button" data-film="zodiac" aria-pressed="true">Zodiac</button><span>A star lands on every foe near you, and they are drawn into one figure in the sky. It ignites.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="ink">
+          <div class="cube-film">
+            <img src="assets/cubes/ink.webp" alt="Ink: Ink Wall" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Ink Wall"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Ink</h3>
+            <p>The world is your paper, and your ink is alive.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Foes in your ink are slow and can't jump, and your ink hurts them more. You and your friends run faster on it.</p>
+              <ul>
+              <li><button type="button" data-film="dive" aria-pressed="false">Ink Dive</button><span>Dive into your own ink and flow along it, up walls too. Let go to leap out.</span></li>
+              <li><button type="button" data-film="stroke" aria-pressed="false">Brush Stroke</button><span>Hold it and paint wherever you look, on the ground, walls and ceilings.</span></li>
+              <li><button type="button" data-film="splatter" aria-pressed="false">Splatter</button><span>Draw the brush back and flick it. A fan of ink flies off and splashes where it lands.</span></li>
+              <li><button type="button" data-film="beast" aria-pressed="false">Ink Beast</button><span>Paint a beast and it peels off the page: a wolf, or a crow if you aim into the air.</span></li>
+              <li><button type="button" data-film="scroll" aria-pressed="true">Ink Wall</button><span>Sweep a line over the ground, and ink rises off it as a wall that swallows arrows.</span></li>
+              <li><button type="button" data-film="masterstroke" aria-pressed="false">Masterstroke</button><span>Time crawls while you paint one great stroke. Then a wave of ink runs along it.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="chess">
+          <div class="cube-film">
+            <img src="assets/cubes/chess.webp" alt="Chess: Checkmate" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Checkmate"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Chess</h3>
+            <p>The ground is a board, and the pieces are yours.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Right-click one of your pieces to pick it up, then right-click where it should go. Pieces guard you and each other.</p>
+              <ul>
+              <li><button type="button" data-film="canter" aria-pressed="false">Knight's Leap</button><span>Leap like a knight: four blocks the way you look and two to the side. Three times in the air.</span></li>
+              <li><button type="button" data-film="pawn" aria-pressed="false">Pawns</button><span>Set down a pawn, up to three. They strike whoever steps in front of them, corner to corner.</span></li>
+              <li><button type="button" data-film="rook" aria-pressed="false">Rook</button><span>A rook drops from above where you look. Hold and let go, and it slides in a straight line.</span></li>
+              <li><button type="button" data-film="bishop" aria-pressed="false">Bishop</button><span>A bishop holds two diagonals. Friends on them heal, and foes on them are slowed.</span></li>
+              <li><button type="button" data-film="castle" aria-pressed="false">Castling</button><span>Change places with the piece or the friend you look at.</span></li>
+              <li><button type="button" data-film="checkmate" aria-pressed="true">Checkmate</button><span>Your pieces become queens and hold every foe near them in check. Then comes mate.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="gaia">
+          <div class="cube-film">
+            <img src="assets/cubes/gaia.webp" alt="Gaia: Guard" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Guard"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Gaia</h3>
+            <p>A giant sleeps under the world and does what you do.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">The giant is made of the land you stand on: forest, sand, frost, sea, stone, bog, ember or void. Each has its own effect on whoever it hits.</p>
+              <ul>
+              <li><button type="button" data-film="carried" aria-pressed="false">Carried</button><span>A giant hand scoops you up and swings you over. Let go early for high, halfway for far.</span></li>
+              <li><button type="button" data-film="hurl" aria-pressed="false">Hurl</button><span>Tear a piece out of the land and throw it. Every land throws something else.</span></li>
+              <li><button type="button" data-film="grasp" aria-pressed="false">Grasp</button><span>The giant's hand closes around your foe. Wound up, it holds up to three.</span></li>
+              <li><button type="button" data-film="guard" aria-pressed="true">Guard</button><span>The hand rises behind you and holds its fingers over you and your friends.</span></li>
+              <li><button type="button" data-film="beckon" aria-pressed="false">Beckon</button><span>An animal of the land gets up out of the ground and fights beside you.</span></li>
+              <li><button type="button" data-film="wakes" aria-pressed="false">The Giant Wakes</button><span>The giant gets up behind you, and its fist comes down wherever you swing.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="storm">
+          <div class="cube-film">
+            <img src="assets/cubes/storm.webp" alt="Storm: Cloudride" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Cloudride"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Storm</h3>
+            <p>A thundercloud follows you and strikes for you.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Every move that hits darkens your cloud: white, grey, black. A darker cloud strikes harder and its bolts jump further.</p>
+              <ul>
+              <li><button type="button" data-film="cloudride" aria-pressed="true">Cloudride</button><span>Shoot up into your own cloud and steer it. Let go, and you strike down as lightning where you look.</span></li>
+              <li><button type="button" data-film="strike" aria-pressed="false">Strike</button><span>Point, and the cloud strikes there: first the flash, then the thunder out of the same place.</span></li>
+              <li><button type="button" data-film="clap" aria-pressed="false">Thunderclap</button><span>Clap your hands. The thunder throws back everyone in front of you.</span></li>
+              <li><button type="button" data-film="cloudburst" aria-pressed="false">Cloudburst</button><span>Leave a piece of the storm to rain on a place. It soaks foes and puts out fire.</span></li>
+              <li><button type="button" data-film="rod" aria-pressed="false">Lightning Rod</button><span>Throw a copper rod. It draws bolts from nearby and keeps up to three.</span></li>
+              <li><button type="button" data-film="eye" aria-pressed="false">Eye of the Storm</button><span>The whole sky turns around you and sweeps foes along, but beside you it is calm.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="paper">
+          <div class="cube-film">
+            <img src="assets/cubes/paper.webp" alt="Paper: Lantern House" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Lantern House"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Paper</h3>
+            <p>One sheet that folds into whatever you need.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">You weigh next to nothing: falls under eight blocks don't hurt, but blows throw you further. Whoever you hit gets a sheet stuck to them.</p>
+              <ul>
+              <li><button type="button" data-film="crease" aria-pressed="false">Dart and Crane</button><span>Hold, and you are a dart that flies dead straight. Let go to open into a crane and drift.</span></li>
+              <li><button type="button" data-film="blades" aria-pressed="false">Paper Blades</button><span>Paper blades swing out to both sides and meet at your foe.</span></li>
+              <li><button type="button" data-film="flatten" aria-pressed="false">Go Flat</button><span>You are a paper cut-out for four seconds. Only hits to your face land.</span></li>
+              <li><button type="button" data-film="lantern" aria-pressed="true">Lantern House</button><span>Your sheet folds up into a paper house around you. Friends inside heal, and arrows stick in it.</span></li>
+              <li><button type="button" data-film="book" aria-pressed="false">Closed Book</button><span>Two tall pages clap shut on a foe. What is left is a flat, harmless cut-out.</span></li>
+              <li><button type="button" data-film="dragon" aria-pressed="false">Paper Dragon</button><span>Your sheet unfolds into a dragon that carries you in circles and breathes loose pages where you look.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="clockwork">
+          <div class="cube-film">
+            <img src="assets/cubes/clockwork.webp" alt="Clockwork: Walker" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Walker"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Clockwork</h3>
+            <p>You build machines, and they run on a spring.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">A machine's spring is its time and its health at once. Right-click it to wind it. Sneak to see springs and redstone through walls.</p>
+              <ul>
+              <li><button type="button" data-film="mainspring" aria-pressed="false">Mainspring</button><span>Shoot off a gear on a long spring. Let go and you fly on.</span></li>
+              <li><button type="button" data-film="cog" aria-pressed="false">Cog</button><span>Throw a gear that bounces on to the next foe. Wound up, it is a saw that bounces three times.</span></li>
+              <li><button type="button" data-film="sentry" aria-pressed="false">Sentry</button><span>A crossbow on three legs that shoots by itself. You can have two.</span></li>
+              <li><button type="button" data-film="train" aria-pressed="false">Gear Train</button><span>A road of gears that carries off whatever stands on it. Wound up, it brings them to you.</span></li>
+              <li><button type="button" data-film="overwind" aria-pressed="false">Overwind</button><span>For six seconds you and your machines go twice as fast. Then you run down.</span></li>
+              <li><button type="button" data-film="walker" aria-pressed="true">Walker</button><span>A machine three times your height builds itself around you. Drive it: drill, sling and leap.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="pack">
+          <div class="cube-film">
+            <img src="assets/cubes/pack.webp" alt="Pack: The Ring" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play The Ring"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Pack</h3>
+            <p>Four wolves, and you lead them.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Each wolf lends you its strength while it is at your side. Three of them on one foe bring it down. Skeletons keep away.</p>
+              <ul>
+              <li><button type="button" data-film="stride" aria-pressed="false">Pack Stride</button><span>Run across your wolves' backs for as long as you hold. Let go and the last one throws you up.</span></li>
+              <li><button type="button" data-film="grip" aria-pressed="false">Grip</button><span>Grip bites and hangs on. Call it back and it hauls your foe to you.</span></li>
+              <li><button type="button" data-film="fleet" aria-pressed="false">Fleet</button><span>Fleet runs rings around a place and drives everyone there together.</span></li>
+              <li><button type="button" data-film="oak" aria-pressed="false">Oak</button><span>Oak charges, knocks them flat, then stands there and draws the others.</span></li>
+              <li><button type="button" data-film="hush" aria-pressed="false">Hush</button><span>Hush hides behind a foe and springs the next time it is hit.</span></li>
+              <li><button type="button" data-film="ring" aria-pressed="true">The Ring</button><span>Twelve wild wolves circle a place and let nobody out. Press again and all of them leap.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="outlaw">
+          <div class="cube-film">
+            <img src="assets/cubes/outlaw.webp" alt="Outlaw: Dynamite" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Dynamite"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Outlaw</h3>
+            <p>Six bullets and a long shadow.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Stand still, look at a foe, and your shadow creeps toward them. Once it touches them, your next shot is perfect and disarms them.</p>
+              <ul>
+              <li><button type="button" data-film="dirt" aria-pressed="false">Hit the Dirt</button><span>Throw yourself flat, whichever way you go, and shoot all the while.</span></li>
+              <li><button type="button" data-film="draw" aria-pressed="false">Draw</button><span>A shot from the hip. Hold it to fan the hammer until the gun is empty.</span></li>
+              <li><button type="button" data-film="lasso" aria-pressed="false">Lasso</button><span>A loop drops over a foe and holds them. Wound up, up to three.</span></li>
+              <li><button type="button" data-film="dynamite" aria-pressed="true">Dynamite</button><span>Three sticks bounce and go off. The dust hides you from creatures.</span></li>
+              <li><button type="button" data-film="whistle" aria-pressed="false">Whistle</button><span>A horse gallops up and takes you along. All your moves work from the saddle.</span></li>
+              <li><button type="button" data-film="lastlight" aria-pressed="false">Last Light</button><span>The sun drops low behind you. Look at your foes to mark them, one bullet each.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="rift">
+          <div class="cube-film">
+            <img src="assets/cubes/rift.webp" alt="Rift: Trapdoor" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Trapdoor"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Rift</h3>
+            <p>You slip behind the air, where nobody can follow.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Over there nobody can touch you, and you can touch nobody. Stay as long as you like. Once back, your hands are film for a moment.</p>
+              <ul>
+              <li><button type="button" data-film="fallup" aria-pressed="false">Fall Up</button><span>Slip through the air and fall up, feet to the sky. Let go to come back.</span></li>
+              <li><button type="button" data-film="snap" aria-pressed="false">Snap</button><span>Flick the air at a foe. Wound up, it knocks them to the other side for a while.</span></li>
+              <li><button type="button" data-film="come" aria-pressed="false">Come With Me</button><span>Press to cross over, press again to come back. Keep holding, and who you look at comes too.</span></li>
+              <li><button type="button" data-film="rip" aria-pressed="false">Rip</button><span>Tear the air open across a line of foes. They hang halfway, open to blows from both sides.</span></li>
+              <li><button type="button" data-film="trapdoor" aria-pressed="true">Trapdoor</button><span>Everyone in a circle drops through the ground, and all come back in the same place.</span></li>
+              <li><button type="button" data-film="overturn" aria-pressed="false">Overturn</button><span>The whole place turns over. Everybody falls into the sky and comes down hard.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="wildcard">
+          <div class="cube-film">
+            <img src="assets/cubes/wildcard.webp" alt="Wildcard: Show Hand" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Show Hand"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Wildcard</h3>
+            <p>Every hit is a card, and five cards make a hand.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">Cards that hit come into your hand, and the game knows what your hand is worth. The suits always come in the same order: heart, spade, diamond, club.</p>
+              <ul>
+              <li><button type="button" data-film="suit" aria-pressed="false">Follow Suit</button><span>Play the top card under you. Heart springs up, spade goes straight, diamond skims, club slams.</span></li>
+              <li><button type="button" data-film="deal" aria-pressed="false">Deal</button><span>Flick a card. If it hits, it comes into your hand.</span></li>
+              <li><button type="button" data-film="discard" aria-pressed="false">Discard</button><span>The cards you don't need fly out and cut, and new ones are drawn.</span></li>
+              <li><button type="button" data-film="raise" aria-pressed="false">Raise</button><span>Stake two hearts. Your next hand hits harder.</span></li>
+              <li><button type="button" data-film="fold" aria-pressed="false">Fold</button><span>Give up your hand. Its cards stand around you, and each one stops a blow.</span></li>
+              <li><button type="button" data-film="showdown" aria-pressed="true">Show Hand</button><span>Lay down your hand where you look. From a pair to a royal flush, each does something else.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="neon">
+          <div class="cube-film">
+            <img src="assets/cubes/neon.webp" alt="Neon: Closed Circuit" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Closed Circuit"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Neon</h3>
+            <p>Your speed is your damage.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">The faster you run, the brighter your tubes and the harder you hit. A blow costs you a step, and running flat into a wall costs all of it.</p>
+              <ul>
+              <li><button type="button" data-film="wallrun" aria-pressed="false">Wallrun</button><span>Run along the wall beside you, or up the one ahead. Let go to kick off where you look.</span></li>
+              <li><button type="button" data-film="needles" aria-pressed="false">Needles</button><span>Flick short glass tubes for as long as you hold.</span></li>
+              <li><button type="button" data-film="slide" aria-pressed="false">Slide</button><span>Go low, under gaps and through legs, and sweep foes off their feet.</span></li>
+              <li><button type="button" data-film="deadstop" aria-pressed="false">Dead Stop</button><span>Stop dead, and all your speed leaves through your hand as a blast of glass.</span></li>
+              <li><button type="button" data-film="hotline" aria-pressed="false">Hot Line</button><span>The line you just ran lights up as a fence that burns and throws back foes.</span></li>
+              <li><button type="button" data-film="circuit" aria-pressed="true">Closed Circuit</button><span>Eight seconds at top speed. Cross your own line, and everything inside the ring goes off.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="scale">
+          <div class="cube-film">
+            <img src="assets/cubes/scale.webp" alt="Scale: Colossal" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Colossal"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Scale</h3>
+            <p>Size only changes hands: theirs, and then yours.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">What you take makes foes smaller and you bigger. The bands on your arm show what you hold. A hard blow sends it all home.</p>
+              <ul>
+              <li><button type="button" data-film="smallleap" aria-pressed="false">Small Leap</button><span>Drop to a third of your size and shoot off, far and low.</span></li>
+              <li><button type="button" data-film="take" aria-pressed="false">Take</button><span>Pinch some of a foe's size away. Wound up, twice as much.</span></li>
+              <li><button type="button" data-film="give" aria-pressed="false">Give</button><span>Put size into somebody. A foe shoots up, sways, and falls flat on the others.</span></li>
+              <li><button type="button" data-film="pocket" aria-pressed="false">Pocket</button><span>Pick up a foe that is small enough and carry it in your hand.</span></li>
+              <li><button type="button" data-film="level" aria-pressed="false">Level</button><span>Everybody around you becomes exactly as tall as you are.</span></li>
+              <li><button type="button" data-film="colossal" aria-pressed="true">Colossal</button><span>Take the size of every foe around you and stand taller than a house. Your steps hurt.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="cube" id="eclipse">
+          <div class="cube-film">
+            <img src="assets/cubes/eclipse.webp" alt="Eclipse: Totality" width="480" height="270" loading="lazy">
+            <button type="button" class="cube-play" aria-label="Play Totality"></button>
+          </div>
+          <div class="cube-body">
+            <h3>Eclipse</h3>
+            <p>You spend the light you stand in, or the dark.</p>
+            <details>
+              <summary>6 moves</summary>
+              <p class="cube-own">In the light your moves are bright, anywhere else they are dark. Each one leaves a disc of the other kind under you. You see well in the dark.</p>
+              <ul>
+              <li><button type="button" data-film="orbit" aria-pressed="false">Orbit</button><span>Your disc flies out and you circle it. Left or right picks the way. Let go to be flung off.</span></li>
+              <li><button type="button" data-film="glare" aria-pressed="false">Throw Light</button><span>In light, a burst, and every foe in it throws a shadow that hurts. In dark, a cone that blinds one.</span></li>
+              <li><button type="button" data-film="seen" aria-pressed="false">Seen</button><span>In light, creatures turn on you and hurt themselves. In dark, you are gone.</span></li>
+              <li><button type="button" data-film="sundial" aria-pressed="false">Sundial</button><span>In light, a post whose shadow sweeps foes into a heap. In dark, a lighthouse that dazzles.</span></li>
+              <li><button type="button" data-film="corona" aria-pressed="false">Corona</button><span>In light, throw everybody near you back. In dark, drink from each of them and heal.</span></li>
+              <li><button type="button" data-film="totality" aria-pressed="true">Totality</button><span>Your disc covers the sun. For ten seconds every move is bright and dark at once.</span></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <div class="case-section">
+        <h2>How it is made</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Every material is its own</h3>
+            <p>Water, fire, ice, crystal, metal, ink and the rest are drawn by a shader I extended one material at a time, so each cube looks like itself instead of the same glow in another colour.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Movement comes first</h3>
+            <p>Each cube has its own way of leaving the ground: wings, a wave, skates, a thread, a knight&#39;s leap. Each has its own poses too, seen from outside and through your own eyes.</p>
+          </div>
+          <div class="feature-card">
+            <h3>The game films itself</h3>
+            <p>A script starts Minecraft, builds a scene, plays a move and saves the pictures. All 191 films on this page came out of it, and the same films play in the mod&#39;s own guide book.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Rules on the server</h3>
+            <p>Who gets hit, pushed or frozen is decided by the server, and an in-game menu lets the owner tune or switch off almost anything. Scripted runs with two players test the moves that help, block or hit others.</p>
+          </div>
+        </div>
+        <p>The code is private for now. I'm happy to walk through it or give a live demo in an interview.</p>
+        <div class="hero-actions hero-actions--start"><a href="project-minecraft-mods.html" class="btn btn-primary">THE OTHER MODS</a><a href="projects.html" class="btn btn-ghost">ALL PROJECTS</a></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

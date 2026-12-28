@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Security Toolbox // Garrett H.</title>
+<meta name="description" content="Security Toolbox: a client-side subnet/CIDR calculator and JWT decoder. Nothing typed into either tool ever leaves the browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Garrett H.">
+<meta property="og:title" content="Security Toolbox // Garrett H.">
+<meta property="og:description" content="Security Toolbox: a client-side subnet/CIDR calculator and JWT decoder. Nothing typed into either tool ever leaves the browser.">
+<meta property="og:url" content="https://hurleycorp.github.io/project-security-toolbox.html">
+<meta property="og:image" content="https://hurleycorp.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
+    <nav class="main-nav">
+      <a href="index.html#about" data-nav="about">ABOUT</a>
+      <a href="projects.html" data-nav="projects">PROJECTS</a>
+      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
+        <span class="bg-toggle-dot"></span>TRON
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
+    <p class="breadcrumb"><a href="index.html">HOME</a> // <a href="projects.html">PROJECTS</a> // SECURITY TOOLBOX</p>
+    <h1 class="page-title">Security Toolbox</h1>
+    <p class="page-desc">A subnet/CIDR calculator and a JWT decoder, built as two small client-side utilities for the kind of quick lookups that come up constantly in networking and appsec work.</p>
+  </section>
+
+  <section class="section section--first">
+    <div class="section-inner">
+
+      <a href="projects.html" class="back-link">&larr; ALL PROJECTS</a>
+
+      <div class="case-section accent-blue reveal">
+        <h2>Concept</h2>
+        <p>Two tools that get reached for constantly in IT support and security work, rebuilt as fast, no-signup, no-network-call utilities: figure out a subnet's range without doing the binary math by hand, and read what's actually inside a JWT without pasting it into a random third-party site.</p>
+      </div>
+
+      <div class="case-section accent-cyan reveal">
+        <h2>Subnet / CIDR Calculator</h2>
+        <p>Takes an address like <code>192.168.1.10/24</code> and returns the network and broadcast addresses, subnet and wildcard masks, the usable host range and count, total address count, and the IP's class/scope (private RFC 1918, loopback, link-local, multicast, or public), plus a binary breakdown of the IP, mask, and network address for anyone working through the math by hand.</p>
+        <div class="feature-grid">
+          <div class="feature-card accent-cyan">
+            <h3>Full /0 to /32 Coverage</h3>
+            <p>Correctly handles the /31 point-to-point (RFC 3021, both addresses usable, no network/broadcast concept) and /32 host-route edge cases, not just the common /24-and-up ranges.</p>
+          </div>
+          <div class="feature-card accent-violet">
+            <h3>Scope Detection</h3>
+            <p>Flags RFC 1918 private ranges, loopback, link-local (APIPA), and multicast automatically, alongside the classic A/B/C/D/E class.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-section accent-violet reveal">
+        <h2>JWT Decoder</h2>
+        <p>Paste a JWT and see its header and payload decoded and pretty-printed, with <code>iat</code>/<code>exp</code>/<code>nbf</code> converted to readable timestamps and relative time. It actively flags the things worth catching at a glance: an expired token, a token that isn't valid yet, a missing <code>exp</code> claim, or <code>alg: "none"</code>, the classic JWT vulnerability where a token claims it doesn't need a signature at all.</p>
+        <div class="feature-grid">
+          <div class="feature-card accent-amber">
+            <h3>Decode-Only, On Purpose</h3>
+            <p>It never claims to verify a signature, because that requires the issuer's secret or public key, which this page never has and never asks for. A tampered token decodes identically to a legitimate one. Only real server-side verification catches that, and the tool says so directly.</p>
+          </div>
+          <div class="feature-card accent-blue">
+            <h3>Zero Network Calls</h3>
+            <p>Unlike most public JWT debuggers, nothing you paste in is sent anywhere. There isn't a single fetch/XHR in the whole tool. Worth caring about, since JWTs frequently carry live session data.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-section accent-blue reveal">
+        <h2>Tech Stack</h2>
+        <div class="tech-tags">
+          <span>Vanilla JavaScript</span>
+          <span>Bitwise IP Arithmetic</span>
+          <span>Base64url Decoding</span>
+          <span>JWT / JOSE</span>
+          <span>Networking Fundamentals</span>
+        </div>
+        <div class="hero-actions hero-actions--start">
+          <a href="projects.html" class="btn btn-ghost">BACK TO PROJECTS</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

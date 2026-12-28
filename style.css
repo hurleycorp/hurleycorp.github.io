@@ -1,0 +1,2286 @@
+/* ===================== Custom properties ===================== */
+:root {
+  --bg: #030811;
+  --bg-alt: #05101c;
+  --panel: rgba(8, 22, 36, 0.65);
+  --panel-solid: #071522;
+  --border: rgba(66, 230, 255, 0.25);
+  --border-strong: rgba(66, 230, 255, 0.55);
+  --cyan: #37f4ff;
+  --cyan-soft: #8ff9ff;
+  --blue: #2b6bff;
+  --blue-soft: #a9c4ff;
+  --violet: #7c6bff;
+  --violet-soft: #c9c2ff;
+  --amber: #ffb84d;
+  --amber-soft: #ffd699;
+  --text: #d9f6ff;
+  --text-dim: #a6bcc8; /* body copy: 9.9:1 on the page */
+  --text-dimmer: #6a8696; /* was #4d6675 (3.3:1); this passes WCAG AA (4.5:1) on the page and on cards */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --glow-sm: 0 0 3px rgba(55, 244, 255, 0.35);
+  --glow-md: 0 0 18px rgba(55, 244, 255, 0.35);
+  --glow-lg: 0 0 40px rgba(55, 244, 255, 0.25);
+}
+
+/* Color-coded accent modifiers — apply alongside a base component class
+   (e.g. class="skill-block accent-blue") to recolor border/glow/icon/heading.
+   Palette is built on color theory, not arbitrary neon: cyan/blue/violet are
+   analogous (adjacent hues on the wheel, ~180-250°), so they read as one
+   cohesive "brand" family. Amber is the near-exact complement of that family
+   (~35° vs a ~215° average), used sparingly as the single contrast pop —
+   the same blue/orange duality Tron itself uses. No hue outside this set. */
+.accent-cyan {
+  --accent: var(--cyan); --accent-soft: var(--cyan-soft);
+  --accent-border: rgba(55, 244, 255, 0.35); --accent-border-strong: rgba(55, 244, 255, 0.6);
+  --accent-glow: rgba(55, 244, 255, 0.35);
+}
+.accent-blue {
+  --accent: var(--cyan); --accent-soft: var(--cyan-soft);
+  --accent-border: rgba(55, 244, 255, 0.35); --accent-border-strong: rgba(55, 244, 255, 0.6);
+  --accent-glow: rgba(55, 244, 255, 0.35);
+}
+.accent-violet {
+  --accent: var(--cyan); --accent-soft: var(--cyan-soft);
+  --accent-border: rgba(55, 244, 255, 0.35); --accent-border-strong: rgba(55, 244, 255, 0.6);
+  --accent-glow: rgba(55, 244, 255, 0.35);
+}
+.accent-amber {
+  --accent: var(--amber); --accent-soft: var(--amber-soft);
+  --accent-border: rgba(255, 184, 77, 0.35); --accent-border-strong: rgba(255, 184, 77, 0.6);
+  --accent-glow: rgba(255, 184, 77, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { margin: 0; }
+h1 { font-family: var(--font-display); letter-spacing: 0.04em; }
+h2, h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.01em; }
+
+p { margin: 0 0 1em; }
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--cyan); color: #001015; }
+
+/* ===================== Background layers ===================== */
+/* Everything here has to be cheap WITHOUT a graphics card: plenty of visitors run a browser
+   with hardware acceleration off (office PCs, VMs, remote desktops), where every full-screen
+   layer that moves, blends, masks or blurs is computed by the CPU, every frame. Drifting grids
+   plus a blended scanline layer cost 60 -> 24 fps there. So: one still, opaque backdrop with the
+   grid, its fade and the scanlines painted in, and exactly one thing that moves on top of it
+   (the light-cycles). Don't add animation, mask, mix-blend-mode or backdrop-filter to a
+   full-screen layer. */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(55, 244, 255, 0.014) 2px 4px),
+    radial-gradient(ellipse 80% 60% at 50% 20%, transparent 40%, var(--bg) 90%),
+    linear-gradient(rgba(55, 244, 255, 0.07) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(90deg, rgba(55, 244, 255, 0.07) 1px, transparent 1px) 0 0 / 46px 46px,
+    var(--bg);
+}
+
+/* The canvas paints its own fade: full strength in the margins, a trace behind the text column
+   (see tint() in script.js), so it needs no opacity, mask or blending here. */
+.lightcycle-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Playing the secret game: the page steps back so the arena is visible; hovering brings it back. */
+body.game-active main,
+body.game-active .site-footer {
+  opacity: 0.16;
+  transition: opacity 0.4s ease;
+}
+
+body.game-active main:hover,
+body.game-active .site-footer:hover {
+  opacity: 1;
+}
+
+/* ===================== Arcade intro (replaces the old boot log) ===================== */
+/* An arcade cabinet with a tiny live Tron preview on its screen, which
+   cross-fades into a small site mockup and holds there for a few
+   seconds -- then runIntroSequence() in script.js fades the whole
+   overlay out (.fade-out below, plain opacity, no zoom/transform: an
+   earlier version tried a zoom-through-the-screen effect across several
+   iterations, dropped by request for something simpler) before handing
+   off to the page-reveal wipe on the real page underneath. */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #010509;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Set on <html> by the blocking inline script in <head>, before this
+   element is ever painted, on repeat visits (sessionStorage already has
+   gh_intro_seen) or reduced-motion. Keeps the overlay's first frame
+   hidden instead of flashing full-viewport opaque, then getting torn
+   down once script.js finally loads and runs at the end of body. */
+.no-intro .intro-overlay {
+  display: none;
+}
+
+.arcade-cabinet {
+  width: min(78vw, 380px);
+  --arcade-red: #ff4d5e;
+  filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.65));
+}
+
+/* Marquee: real cabinet marquees are a wide, rounded-top backlit sign --
+   grid backdrop, chrome/rainbow wordmark, flared wider than the cabinet
+   body below it. Widened 12% past the cabinet width and pulled back to
+   center to get that flare instead of a flat rectangle stack. */
+.arcade-marquee {
+  position: relative;
+  width: 112%;
+  margin: 0 0 0 -6%;
+  background:
+    repeating-linear-gradient(0deg, rgba(55, 244, 255, 0.07) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, rgba(55, 244, 255, 0.07) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, #12202f, #0a141f);
+  border: 2px solid var(--violet);
+  border-bottom: none;
+  border-radius: 46px 46px 0 0;
+  padding: 0.85rem 1rem 1rem;
+  text-align: center;
+  transition: opacity 0.35s ease;
+  box-shadow: inset 0 0 0 2px rgba(55, 244, 255, 0.25), inset 0 -10px 18px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.arcade-marquee::before {
+  content: '';
+  position: absolute;
+  left: 10px; right: 10px; top: 6px; bottom: -2px;
+  border: 1px solid var(--amber);
+  border-radius: 38px 38px 0 0;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.arcade-marquee span {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  font-size: 1.15rem;
+  background: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 30%, var(--violet) 55%, var(--amber) 80%, var(--cyan) 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: heroGradient 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(55, 244, 255, 0.45));
+}
+
+/* Screen bezel: metal struts flanking the tube, standing in for the
+   chrome side panels on the real cabinet (concentric-ring decals, rivets
+   down the middle). Extra horizontal padding on the frame makes room for
+   them without touching the screen itself. */
+.arcade-screen-frame {
+  position: relative;
+  background: linear-gradient(160deg, #171f2b, #0a0f16);
+  border-left: 2px solid var(--border);
+  border-right: 2px solid var(--border);
+  padding: 14px 24px;
+  transition: opacity 0.35s ease;
+}
+.arcade-screen-frame::before,
+.arcade-screen-frame::after {
+  content: '';
+  position: absolute;
+  top: 18px; bottom: 18px;
+  width: 11px;
+  background: linear-gradient(180deg, #34424f, #0d131b 35%, #34424f 65%, #0d131b);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 3px rgba(0, 0, 0, 0.7),
+    0 -14px 0 -11px rgba(55, 244, 255, 0.6), 0 -14px 2px -10px rgba(55, 244, 255, 0.3),
+    0 14px 0 -11px rgba(55, 244, 255, 0.6), 0 14px 2px -10px rgba(55, 244, 255, 0.3);
+}
+.arcade-screen-frame::before { left: 6px; }
+.arcade-screen-frame::after { right: 6px; }
+
+.arcade-screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), inset 0 0 2px var(--cyan);
+}
+
+.arcade-screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A small, lightweight stand-in for the real site (same fonts/gradient/
+   palette, none of the real page's weight) that cross-fades in over the
+   mini Tron preview -- reads as "the site loading up" on the arcade
+   screen before the zoom carries it into the real thing. Deliberately
+   not a live iframe of the actual page: that would mean a second full
+   copy of every script running (including its own background engine)
+   just for a two-second decorative beat, working against everything
+   already done to keep the page light. */
+.arcade-site-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  padding: 8% 6% 0;
+}
+.arcade-site-preview.visible { opacity: 1; }
+
+.mini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: auto;
+}
+.mini-logo {
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  text-shadow: var(--glow-sm);
+}
+.mini-nav { display: flex; gap: 4px; }
+.mini-nav span {
+  width: 6px; height: 2px;
+  background: var(--text-dim);
+}
+
+.mini-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  gap: 4px;
+}
+.mini-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.32rem;
+  letter-spacing: 0.2em;
+  color: var(--cyan-soft);
+  text-shadow: var(--glow-sm);
+}
+.mini-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.85rem;
+  line-height: 1.05;
+  background: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 35%, var(--violet) 60%, var(--amber) 85%, var(--cyan) 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: heroGradient 6s ease-in-out infinite;
+}
+.mini-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.3rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.arcade-screen-label {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--cyan-soft);
+  text-shadow: var(--glow-sm);
+  animation: blink 1s step-start infinite;
+  transition: opacity 0.3s ease;
+}
+/* animation:none is the actual fix here, not opacity:0 alone. CSS
+   animation declarations take precedence over plain (non-!important)
+   declarations in the cascade, regardless of specificity -- so with the
+   `blink` keyframe still running, this rule's opacity:0 was losing to
+   the animation's own opacity:1 half of every cycle, and the label
+   just kept blinking forever instead of ever actually going away. That
+   was the real cause of "INSERT COIN" still being visible/blinking
+   over the site mockup and through the zoom: the .hidden class was
+   being applied correctly, it just never worked. */
+.arcade-screen-label.hidden { opacity: 0; animation: none; }
+
+.arcade-screen-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+    linear-gradient(180deg, transparent, rgba(55, 244, 255, 0.06) 50%, transparent);
+  background-size: 100% 100%, 100% 4px;
+  pointer-events: none;
+}
+
+/* Control panel: wider than the screen bezel (like the real cabinet's
+   panel stepping out past the body). A backlit blue trigger bar across
+   the top, then a control row of rotary spinner (left) / two red
+   buttons (center) / blue flight-stick (right), framed by a pair of
+   circuit-board trace marks either side (see .panel-circuit below) in
+   place of the earlier racetrack/crosshair decal marks. */
+.arcade-panel {
+  position: relative;
+  width: 108%;
+  margin: 0 0 0 -4%;
+  background: linear-gradient(180deg, #0e1620, #060a10);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  padding: 0.75rem 0.9rem 1.1rem;
+  transition: opacity 0.35s ease;
+}
+.arcade-panel::before {
+  content: '';
+  position: absolute;
+  left: 8px; right: 8px; top: 0;
+  height: 2px;
+  background: var(--cyan);
+  box-shadow: var(--glow-sm);
+  opacity: 0.7;
+}
+
+/* Backlit trigger bar: a glowing blue glass tube with faint segment
+   etching, spanning the panel above the buttons. */
+.arcade-panel-bar {
+  position: relative;
+  height: 18px;
+  margin: 4px 4px 12px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #bdf3ff 0%, var(--cyan) 25%, var(--blue) 65%, #0c2f66 100%);
+  box-shadow: 0 0 16px rgba(43, 107, 255, 0.75), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -4px 6px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.arcade-panel-bar::before {
+  content: '';
+  position: absolute;
+  top: 2px; left: 6%;
+  width: 88%; height: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 3px;
+}
+.arcade-panel-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 16px, rgba(6, 14, 30, 0.4) 16px 17px);
+}
+
+.arcade-panel-controls {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.3rem;
+}
+
+/* Circuit-board trace marks flanking the control cluster -- a PCB-style
+   right-angle trace (two straight runs meeting at a 90-degree corner,
+   never a diagonal or a curve) with three via-pad dots at the trace's
+   start, corner, and end. Built from one pseudo-element for the trace
+   path and a second for all three pads at once (box-shadow copies of a
+   single dot, offset to the other two pad positions) so no extra markup
+   is needed per pad. The right-side mark reuses the exact same shape,
+   just mirrored with scaleX(-1), instead of a separate hand-authored
+   path. Absolutely positioned inside .arcade-panel-controls, so it sits
+   out of flex flow and doesn't disturb the spinner/button/stick
+   centering -- same slot the earlier racetrack marks used. */
+.panel-circuit {
+  position: absolute;
+  top: 2px;
+  width: 34px; height: 22px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.panel-circuit-l { left: 6px; }
+.panel-circuit-r { right: 6px; transform: scaleX(-1); }
+
+.panel-circuit::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 0;
+  width: 30px; height: 16px;
+  border-top: 1.5px solid var(--cyan);
+  border-right: 1.5px solid var(--cyan);
+  filter: drop-shadow(0 0 2px rgba(55, 244, 255, 0.5));
+}
+.panel-circuit::after {
+  content: '';
+  position: absolute;
+  top: 2.5px; left: -1.5px;
+  width: 3px; height: 3px;
+  border-radius: 1px;
+  background: var(--cyan);
+  box-shadow:
+    0 0 4px var(--cyan),
+    30px 0 0 0 var(--cyan), 30px 0 4px 0 var(--cyan),
+    30px 16px 0 0 var(--violet), 30px 16px 4px 0 var(--violet);
+}
+
+.arcade-spinner {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7a8794, #262c32 65%, #101317);
+  box-shadow: 0 0 0 2px rgba(255, 184, 77, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.18), inset 0 -3px 4px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+.arcade-spinner::before {
+  content: '';
+  position: absolute;
+  top: 3px; left: 50%;
+  width: 2px; height: 5px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translateX(-50%);
+  border-radius: 1px;
+}
+
+.arcade-btn {
+  width: 13px; height: 13px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8f9c, var(--arcade-red) 65%, #a30016);
+  box-shadow: 0 0 7px rgba(255, 77, 94, 0.65);
+}
+
+/* Flight-stick joystick: a short post with a tall, tapered translucent
+   handle rising above the panel edge, matching the reference's aqua
+   trigger-stick rather than a small ball-top. */
+.arcade-stick {
+  width: 8px; height: 12px;
+  background: linear-gradient(180deg, #4a5a68, #1c242c);
+  border-radius: 2px;
+  position: relative;
+}
+.arcade-stick::before {
+  content: '';
+  position: absolute;
+  bottom: 10px; left: 50%;
+  transform: translateX(-50%);
+  width: 12px; height: 24px;
+  border-radius: 2px 6px 3px 3px;
+  background: linear-gradient(180deg, #c8fbff 0%, var(--cyan-soft) 25%, var(--blue) 75%, #0a3d7a 100%);
+  box-shadow: 0 0 10px rgba(43, 107, 255, 0.75), inset -2px 0 4px rgba(255, 255, 255, 0.3);
+}
+.arcade-stick::after {
+  content: '';
+  position: absolute;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  width: 6px; height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Coin door: a narrow dark strip under the control panel with two slot
+   dots and a "25¢ per play" callout, the last recognizable landmark on
+   the lower cabinet before the base. */
+.arcade-coin-door {
+  margin-top: 3px;
+  background: linear-gradient(180deg, #0a0f16, #05080c);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: opacity 0.35s ease;
+}
+.arcade-coin-slot {
+  width: 5px; height: 9px;
+  border-radius: 2px;
+  background: #000;
+  border: 1px solid rgba(255, 184, 77, 0.4);
+}
+.arcade-coin-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dimmer);
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ===================== Page load reveal (CRT top-to-bottom wipe) ===================== */
+/* A covering panel that "wipes away" from top to bottom over the real
+   page on load, with a bright scanline band riding its leading edge --
+   reads like an old page rendering in top-down as it streams in, with a
+   CRT scan-flicker. Created/appended by runPageRevealSequence() in
+   script.js and removed once its animation finishes; never created at
+   all for reduced-motion users (checked in JS before either element
+   exists, so there's nothing to override here).
+   clip-path and transform only -- no top/left/width/height -- so this
+   stays compositor-only, same reasoning as the arcade intro's zoom fix:
+   animating layout properties here would fight the real page's own
+   layout/paint for the same ~0.7s, right when it's least affordable. */
+.page-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: var(--bg);
+  pointer-events: none;
+  clip-path: inset(0 0 0 0);
+  animation: pageRevealWipe 0.7s steps(24, end) forwards;
+}
+
+@keyframes pageRevealWipe {
+  to { clip-path: inset(100% 0 0 0); }
+}
+
+.page-reveal-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 48px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(55, 244, 255, 0.4) 0px,
+    rgba(55, 244, 255, 0.4) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  box-shadow: 0 0 18px rgba(55, 244, 255, 0.55);
+  animation: pageRevealScanMove 0.7s steps(24, end) forwards;
+}
+
+@keyframes pageRevealScanMove {
+  to { transform: translateY(calc(100vh - 48px)); }
+}
+
+/* ===================== Header / Nav ===================== */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  border-bottom: 1px solid transparent;
+  background: rgba(3, 8, 17, 0);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(3, 8, 17, 0.96);
+  border-bottom-color: var(--border);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* A system ID tag, not a wordmark — monospace, single accent color, framed
+   in dim brackets that only light up on hover, with the same corner-reticle
+   flourish used on cards elsewhere in the site. Reads like a real terminal
+   identifier instead of a decorative logotype. */
+.logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--cyan);
+  text-shadow: var(--glow-sm);
+  letter-spacing: 0.14em;
+  padding: 0.35em 0.5em;
+}
+.logo-bracket {
+  color: var(--text-dim);
+  font-weight: 400;
+  text-shadow: none;
+  transition: color 0.25s ease;
+}
+.logo:hover .logo-bracket { color: var(--cyan); }
+.logo-dot { color: var(--cyan-soft); }
+
+.logo::before,
+.logo::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+.logo::before { top: 0; left: 0; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+.logo::after { bottom: 0; right: 0; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+.logo:hover::before, .logo:hover::after { width: 10px; height: 10px; opacity: 1; }
+
+.main-nav { display: flex; gap: 2rem; }
+
+.main-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.25s ease;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--cyan);
+  box-shadow: var(--glow-sm);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active { color: var(--cyan); }
+.main-nav a:hover::after,
+.main-nav a.active::after { transform: scaleX(1); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 22px; height: 2px;
+  background: var(--cyan);
+  box-shadow: var(--glow-sm);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.bg-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan-soft);
+  background: rgba(55, 244, 255, 0.06);
+  border: 1px solid rgba(55, 244, 255, 0.3);
+  border-radius: 3px;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.bg-toggle:hover { border-color: var(--cyan); box-shadow: var(--glow-sm); }
+
+.bg-toggle-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bg-toggle[aria-pressed="false"] { color: var(--text-dimmer); border-color: rgba(255, 255, 255, 0.15); }
+.bg-toggle[aria-pressed="false"] .bg-toggle-dot { background: var(--text-dimmer); box-shadow: none; }
+.bg-toggle:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.secret-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan-soft);
+  background: rgba(55, 244, 255, 0.07);
+  border: 1px solid rgba(55, 244, 255, 0.3);
+  border-radius: 2px;
+  padding: 0.4rem 0.9rem;
+  margin-left: 0.6em;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.secret-trigger:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-1px);
+}
+
+.secret-trigger-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  animation: blink 1.4s step-start infinite;
+}
+
+/* ===================== Secret game HUD ===================== */
+/* Small corner panel, not a full-screen takeover — the point is the game
+   plays out in the background layer while the page content (including the
+   resume info) stays fully visible and readable the whole time. */
+.game-hud {
+  position: fixed;
+  top: 96px;
+  right: 24px;
+  z-index: 50;
+  text-align: right;
+  font-family: var(--font-mono);
+  color: var(--cyan-soft);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  max-width: 220px;
+}
+
+.game-hud.visible { opacity: 1; }
+
+/* Belt-and-suspenders alongside the JS-side idle timeout: same lesson as
+   .arcade-screen-label above (see that comment) applied here too, so the
+   blink keyframe on .game-hud-prompt can never be caught still running
+   underneath a hidden .game-hud during the 0.3s opacity transition. */
+.game-hud:not(.visible) .game-hud-prompt { animation: none; }
+
+.game-hud-prompt {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-shadow: var(--glow-sm);
+  animation: blink 1.2s step-start infinite;
+}
+
+.game-hud-countdown {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--cyan);
+  text-shadow: 0 0 20px var(--cyan);
+}
+
+.game-hud-result {
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  color: var(--amber-soft);
+  text-shadow: 0 0 12px rgba(255, 184, 77, 0.5);
+}
+
+.game-hud-hint {
+  font-size: 0.6rem;
+  color: var(--text-dimmer);
+  letter-spacing: 0.1em;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 720px) {
+  .header-actions { gap: 0.5rem; }
+  .bg-toggle span:not(.bg-toggle-dot) { display: none; }
+  .bg-toggle { padding: 0.45rem 0.5rem; }
+}
+
+/* Receding grid-floor: a tilted, perspective grid plane behind the hero
+   and page banners, evoking the floor-to-horizon grid in the Tron
+   flyer/marquee art -- distinct from the flat, untilted .grid-bg overlay
+   used everywhere else on the page. Negative z-index keeps it below the
+   section's real (static, unpositioned) content but still above the
+   fixed full-page background layers behind .hero/.page-banner, since a
+   negative z-index paints below normal-flow siblings within the same
+   stacking context while staying above the stacking context's own
+   (transparent) background. */
+.grid-floor {
+  position: absolute;
+  left: -15%; right: -15%; bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(55, 244, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(55, 244, 255, 0.4) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(280px) rotateX(62deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 85%);
+  mask-image: linear-gradient(to top, black 0%, transparent 85%);
+}
+.hero-grid-floor { height: 42%; opacity: 0.7; }
+.banner-grid-floor { height: 70%; opacity: 0.5; }
+
+/* ===================== Hero ===================== */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 1.5rem 4rem;
+  overflow-x: clip; /* the tilted grid floor is wider than the screen */
+  z-index: 2;
+}
+
+.hero-inner { max-width: 780px; }
+
+.hero-title {
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 900;
+  color: #eaffff;
+  animation: powerOnFlicker 0.5s steps(8, end) both; /* a CRT catching current, once */
+  line-height: 1.05;
+  margin-bottom: 1.2rem;
+}
+
+@keyframes heroGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* CRT power-on stutter, used as an entrance flourish on headings and device
+   screens — a few uneven opacity steps before settling, like a display
+   catching current for the first time. */
+@keyframes powerOnFlicker {
+  0%   { opacity: 0.1; }
+  8%   { opacity: 0.7; }
+  14%  { opacity: 0.15; }
+  22%  { opacity: 0.85; }
+  30%  { opacity: 0.3; }
+  45%  { opacity: 1; }
+  55%  { opacity: 0.6; }
+  70%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.hero-subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.6rem;
+}
+
+.hero-desc {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-actions--start { justify-content: flex-start; margin-top: 1.5rem; }
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  padding: 0.9rem 1.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  /* Sweeps via transform instead of animating left -- compositor-only,
+     same visual travel distance (this 40%-wide box needs to cover 190%
+     of the button's width, i.e. 475% of its own width, to land exactly
+     where the old left: 130% did). */
+  transform: skewX(-20deg) translateX(0%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after { transform: skewX(-20deg) translateX(475%); }
+
+.btn-primary {
+  background: linear-gradient(180deg, rgba(55, 244, 255, 0.18), rgba(55, 244, 255, 0.05));
+  color: #eaffff;
+  box-shadow: var(--glow-md);
+}
+.btn-primary:hover {
+  background: rgba(55, 244, 255, 0.28);
+  box-shadow: var(--glow-lg);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  color: var(--cyan);
+  border-color: rgba(55, 244, 255, 0.3);
+  background: transparent; /* a <button> would otherwise get the browser's grey fill */
+}
+.btn-ghost:hover {
+  border-color: var(--cyan);
+  box-shadow: var(--glow-md);
+  transform: translateY(-2px);
+}
+
+/* ===================== Sections ===================== */
+.section { position: relative; z-index: 2; padding: 4.5rem 1.5rem; }
+.section--first { padding-top: 2rem; }
+.section-alt { background: linear-gradient(180deg, transparent, rgba(55, 244, 255, 0.03) 15%, rgba(55, 244, 255, 0.03) 85%, transparent); }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.section-kicker {
+  font-family: var(--font-mono);
+  color: var(--text-dimmer);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.section-kicker::after {
+  content: '_';
+  color: var(--accent, var(--cyan));
+  animation: blink 1s step-start infinite;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 1rem;
+  color: #eaffff;
+}
+
+.section-lede {
+  color: var(--text-dim);
+  font-size: 1.15rem;
+  max-width: 700px;
+  margin-bottom: 3rem;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .reveal.in-view { opacity: 1; transform: none; }
+}
+
+/* Devices/media get an extra power-on stutter once their reveal-wrapped
+   ancestor scrolls into view — no JS hook needed, piggybacks on .in-view. */
+.reveal.in-view .device,
+.reveal.in-view .media-frame,
+.reveal.in-view .evidence-frame {
+  animation: powerOnFlicker 0.5s steps(8, end) both;
+}
+
+/* ===================== About ===================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+
+.about-copy p { color: var(--text-dim); font-size: 1.1rem; }
+.about-copy strong { color: var(--cyan-soft); }
+
+.about-stats { display: flex; flex-direction: column; gap: 1rem; }
+
+.stat-block {
+  border: 1px solid var(--accent-border, var(--border));
+  border-left: 3px solid var(--accent, var(--cyan));
+  background: var(--panel);
+  padding: 1rem 1.2rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dimmer);
+  letter-spacing: 0.15em;
+}
+
+.stat-value { color: var(--accent-soft, var(--cyan-soft)); font-weight: 600; }
+
+/* ===================== Project card ===================== */
+.project-card {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 3rem;
+  border: 1px solid var(--accent-border, var(--border));
+  background: var(--panel);
+  border-radius: 2px;
+  padding: 2.5rem;
+  position: relative;
+  box-shadow: inset 0 0 60px rgba(55, 244, 255, 0.03); /* lit on hover, not at rest */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+a.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border-strong, var(--border-strong));
+  box-shadow: 0 0 30px var(--accent-glow, rgba(55, 244, 255, 0.35)), inset 0 0 60px rgba(55, 244, 255, 0.03);
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 0; height: 0;
+  border-bottom: 2px solid var(--accent, var(--cyan));
+  border-right: 2px solid var(--accent, var(--cyan));
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+a.project-card:hover::after { width: 22px; height: 22px; opacity: 1; }
+
+/* HUD corner brackets — a small targeting-reticle flourish on hover, shared
+   by cards that don't already occupy ::before/::after for something else. */
+.skill-block, .feature-card {
+  position: relative;
+}
+
+.skill-block::before, .skill-block::after,
+.feature-card::before, .feature-card::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+.skill-block::before, .feature-card::before {
+  top: -1px; left: -1px;
+  border-top: 2px solid var(--accent, var(--cyan));
+  border-left: 2px solid var(--accent, var(--cyan));
+}
+
+.skill-block::after, .feature-card::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 2px solid var(--accent, var(--cyan));
+  border-right: 2px solid var(--accent, var(--cyan));
+}
+
+.skill-block:hover::before, .skill-block:hover::after,
+.feature-card:hover::before, .feature-card:hover::after {
+  width: 16px; height: 16px; opacity: 1;
+}
+
+.project-visual { display: flex; align-items: center; justify-content: center; }
+
+.media-frame {
+  width: 100%;
+  max-width: 300px;
+  margin: 0;
+  padding: 10px;
+  background: linear-gradient(160deg, #0b1622, #060d16);
+  border: 1px solid rgba(55, 244, 255, 0.3);
+  border-radius: 14px;
+  box-shadow: var(--glow-md), 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.media-frame img,
+.media-frame video {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+  border: 1px solid rgba(55, 244, 255, 0.35);
+  box-shadow: inset 0 0 24px rgba(55, 244, 255, 0.15);
+}
+
+.media-frame figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dimmer);
+}
+
+/* Evidence gallery: real screenshots dropped into a case-study section.
+   Unlike .media-frame (fixed cyan, used for the one-off Beeper hero
+   shot), this reads --accent/--accent-border/--accent-glow from
+   whichever .accent-* section it's nested in, so a screenshot inside
+   an accent-amber case-section frames in amber, one inside
+   accent-violet frames in violet, etc. -- it inherits the section's
+   theme instead of carrying its own fixed color. */
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin: 1.8rem 0;
+}
+
+.evidence-grid--wide { grid-template-columns: 1fr; } /* wide, short screenshots (a bar, a zoomed-out timeline) */
+
+.evidence-frame {
+  margin: 0;
+  padding: 8px;
+  background: linear-gradient(160deg, #0b1622, #060d16);
+  border: 1px solid var(--accent-border, rgba(55, 244, 255, 0.3));
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.2), 0 12px 32px rgba(0,0,0,0.5);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.evidence-frame:hover {
+  box-shadow: 0 0 20px var(--accent-glow, rgba(55, 244, 255, 0.35)), 0 12px 32px rgba(0,0,0,0.5);
+  transform: translateY(-2px);
+}
+
+.evidence-frame a { display: block; }
+
+.evidence-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  border: 1px solid var(--accent-border, rgba(55, 244, 255, 0.25));
+}
+
+.evidence-frame figcaption {
+  margin-top: 8px;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+.evidence-frame figcaption strong {
+  display: block;
+  color: var(--accent-soft, var(--cyan-soft));
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+}
+
+.device {
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(160deg, #0b1622, #060d16);
+  border: 1px solid rgba(55, 244, 255, 0.3);
+  border-radius: 22px;
+  box-shadow: var(--glow-md), 0 20px 60px rgba(0,0,0,0.6);
+  padding: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.device-notch {
+  width: 40px; height: 5px;
+  background: rgba(55, 244, 255, 0.25);
+  border-radius: 3px;
+  margin: 0 auto;
+}
+
+.device-screen {
+  flex: 1;
+  background: #020a12;
+  border: 1px solid rgba(55, 244, 255, 0.35);
+  border-radius: 2px;
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(55, 244, 255, 0.15);
+}
+
+/* App-screen router: each "screen" of the device menu is an absolutely
+   positioned layer inside .device-screen; only .active is shown. Lets the
+   demo behave like a real device switching between home/app screens. */
+.app-screen {
+  position: absolute;
+  inset: 12px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-screen.active { display: flex; }
+
+/* Prescript screen — mirrors the real drawPrescript() layout from beeper.ino:
+   category label + difficulty badge (top), streak (below), a large centered
+   word-wrapped task string (middle), swipe hints to the prev/next category
+   carousel entry (bottom edges), and PASS/FAIL labels (bottom). */
+.prescript-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-shadow: var(--glow-sm);
+}
+
+.prescript-label {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.prescript-diff {
+  color: var(--cyan-soft);
+  font-size: 0.6rem;
+}
+
+.prescript-streak {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dimmer);
+}
+
+.prescript-text {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  text-shadow: var(--glow-sm);
+}
+
+/* Long prescript strings step down in size so PASS/FAIL and the swipe
+   hints never get pushed out of the device screen. Bucket applied via JS
+   based on character count (see setupPrescriptDemo's render()). */
+.prescript-text.len-md { font-size: 0.85rem; }
+.prescript-text.len-lg { font-size: 0.72rem; }
+.prescript-text.len-xl { font-size: 0.6rem; line-height: 1.3; }
+
+.prescript-swipe {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dimmer);
+}
+
+.prescript-actions {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(55, 244, 255, 0.15);
+  padding-top: 8px;
+}
+
+.prescript-actions span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(55, 244, 255, 0.25);
+}
+
+.prescript-actions .pass {
+  color: var(--cyan-soft);
+  border-color: rgba(55, 244, 255, 0.35);
+}
+
+.prescript-actions .fail {
+  color: var(--amber-soft);
+  border-color: rgba(255, 184, 77, 0.35);
+}
+
+/* Interactive demo (project-beeper.html) — buttons instead of static spans */
+.prescript-swipe button,
+.prescript-actions button {
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prescript-swipe button {
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dimmer);
+  transition: color 0.2s ease;
+}
+
+.prescript-swipe button:hover,
+.prescript-swipe button:focus-visible {
+  color: var(--cyan-soft);
+}
+
+.prescript-actions button {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(55, 244, 255, 0.25);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prescript-actions button.pass {
+  color: var(--cyan-soft);
+  border-color: rgba(55, 244, 255, 0.35);
+}
+
+.prescript-actions button.fail {
+  color: var(--amber-soft);
+  border-color: rgba(255, 184, 77, 0.35);
+}
+
+.prescript-actions button:hover,
+.prescript-actions button:focus-visible {
+  filter: brightness(1.35);
+  box-shadow: 0 0 10px currentColor;
+}
+
+.flash { animation: prescriptFlash 0.3s ease; }
+@keyframes prescriptFlash { from { opacity: 0.15; } to { opacity: 1; } }
+
+.demo-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan-soft);
+  margin-bottom: 0.9rem;
+}
+
+.device-speaker-grille {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+.device-speaker-grille span {
+  width: 3px; height: 10px;
+  background: rgba(55, 244, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* ===== Device menu shell: app topbar / grid / generic tool widgets ===== */
+
+.app-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-back {
+  background: none;
+  border: 1px solid rgba(55, 244, 255, 0.25);
+  color: var(--cyan-soft);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.app-back:hover, .app-back:focus-visible {
+  filter: brightness(1.35);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.app-topbar-title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dimmer);
+  text-transform: uppercase;
+}
+
+.app-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  align-content: center;
+  min-height: 0;
+}
+.app-grid-tools, .app-grid-home { grid-template-columns: repeat(3, 1fr); }
+
+.app-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(55, 244, 255, 0.04);
+  border: 1px solid rgba(55, 244, 255, 0.2);
+  border-radius: 2px;
+  color: var(--cyan-soft);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  padding: 14px 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.app-icon-glyph { font-size: 1.25rem; line-height: 1; }
+.app-icon:hover, .app-icon:focus-visible {
+  filter: brightness(1.3);
+  border-color: rgba(55, 244, 255, 0.5);
+  box-shadow: 0 0 12px rgba(55, 244, 255, 0.25);
+}
+
+.device-footer-hint {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dimmer);
+}
+
+.tool-body { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.tool-center { align-items: center; justify-content: center; text-align: center; }
+
+.tool-btn, .tool-btn-sm {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(55, 244, 255, 0.3);
+  color: var(--cyan-soft);
+  background: rgba(55, 244, 255, 0.05);
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.tool-btn { font-size: 0.68rem; padding: 8px 20px; }
+.tool-btn-sm { font-size: 0.6rem; padding: 6px 10px; }
+.tool-btn-full { width: 100%; }
+.tool-btn:hover, .tool-btn:focus-visible,
+.tool-btn-sm:hover, .tool-btn-sm:focus-visible {
+  filter: brightness(1.35);
+  box-shadow: 0 0 10px currentColor;
+}
+
+.tool-answer {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  text-shadow: var(--glow-sm);
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coin-face {
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  border: 2px solid var(--amber-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  color: var(--amber-soft);
+  box-shadow: 0 0 16px rgba(255, 184, 77, 0.35);
+}
+.coin-face.flipping { animation: coinFlip 0.5s ease; }
+@keyframes coinFlip {
+  0% { transform: rotateY(0) scale(1); }
+  50% { transform: rotateY(360deg) scale(0.85); }
+  100% { transform: rotateY(720deg) scale(1); }
+}
+
+.tarot-card {
+  width: 130px;
+  min-height: 120px;
+  border: 1px solid rgba(124, 107, 255, 0.4);
+  border-radius: 2px;
+  background: linear-gradient(160deg, rgba(124, 107, 255, 0.1), transparent);
+  box-shadow: 0 0 16px rgba(124, 107, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+}
+.tarot-name {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--violet-soft);
+  text-align: center;
+}
+.tarot-meaning {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.timer-readout {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  text-shadow: var(--glow-md);
+}
+.timer-controls { display: flex; align-items: center; gap: 10px; }
+.timer-readout.timer-done { color: var(--amber-soft); animation: blink 0.6s step-start infinite; }
+
+.cipher-input {
+  width: 100%;
+  background: rgba(55, 244, 255, 0.04);
+  border: 1px solid rgba(55, 244, 255, 0.25);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 8px;
+  resize: none;
+  box-sizing: border-box;
+}
+.cipher-input:focus { outline: none; border-color: var(--cyan); }
+.cipher-shift-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dimmer);
+}
+.cipher-output {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--cyan-soft);
+  text-shadow: var(--glow-sm);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  padding: 8px;
+  min-height: 2.6em;
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+.recon-tabs { display: flex; gap: 6px; }
+.recon-tab {
+  flex: 1;
+  background: none;
+  border: 1px solid rgba(55, 244, 255, 0.2);
+  color: var(--text-dimmer);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  padding: 5px;
+  border-radius: 3px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.recon-tab.active { color: var(--cyan-soft); border-color: rgba(55, 244, 255, 0.5); }
+.recon-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.recon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  border-bottom: 1px solid rgba(55, 244, 255, 0.08);
+  padding-bottom: 4px;
+}
+.recon-row.flagged { color: var(--amber-soft); }
+.recon-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recon-bars { display: inline-flex; gap: 1px; align-items: flex-end; flex-shrink: 0; }
+.recon-bars span { width: 3px; background: currentColor; opacity: 0.25; }
+.recon-bars span.on { opacity: 1; }
+.recon-empty {
+  color: var(--text-dimmer);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  text-align: center;
+  margin-top: 20px;
+}
+.recon-disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.05em;
+  color: var(--text-dimmer);
+  text-align: center;
+}
+
+.project-body h3 { font-size: 1.6rem; color: #eaffff; margin-bottom: 0.6rem; }
+.project-body p { color: var(--text-dim); }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+.feature-card {
+  border: 1px solid var(--accent-border, var(--border));
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 2px;
+  padding: 1.2rem 1.3rem;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: var(--accent-border-strong, var(--border-strong));
+  box-shadow: 0 0 18px var(--accent-glow, rgba(55, 244, 255, 0.35));
+  transform: translateY(-3px);
+}
+
+.feature-card h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #eaffff;
+  margin: 0.5rem 0;
+}
+
+.feature-card p { font-size: 0.95rem; color: var(--text-dim); margin: 0; }
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+.tech-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan-soft);
+  border: 1px solid rgba(55, 244, 255, 0.3);
+  border-radius: 2px;
+  padding: 0.35rem 0.9rem;
+  background: rgba(55, 244, 255, 0.04);
+}
+
+.project-links { margin-top: 1rem; }
+.project-link-note {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dimmer);
+}
+
+/* ===================== Skills ===================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.skill-block {
+  border: 1px solid var(--accent-border, var(--border));
+  background: var(--panel);
+  border-radius: 2px;
+  padding: 1.3rem 1.4rem;
+  border-top: 3px solid var(--accent, var(--cyan));
+  transition: border-color 0.15s ease;
+}
+.skill-block:hover {
+  border-color: var(--accent-border-strong, var(--border-strong));
+}
+
+.skill-block h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--accent-soft, #eaffff);
+  margin-bottom: 1rem;
+}
+
+.skill-block .tech-tags { margin-bottom: 0; }
+.skill-block .tech-tags span { border-color: var(--accent-border, rgba(55, 244, 255, 0.3)); color: var(--accent-soft, var(--cyan-soft)); }
+
+/* ===================== Footer ===================== */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  color: var(--text-dimmer);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ===================== Sub-page banner (projects.html, case studies) ===================== */
+.page-banner {
+  position: relative;
+  padding: 7.5rem 1.5rem 3.5rem;
+  z-index: 2;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(124, 107, 255, 0.1), transparent 70%),
+              radial-gradient(ellipse 60% 70% at 50% 100%, rgba(55, 244, 255, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dimmer);
+  margin-bottom: 1.4rem;
+  display: inline-flex;
+  gap: 0 0.5em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.breadcrumb a { white-space: nowrap; color: var(--cyan-soft); transition: text-shadow 0.2s ease; }
+.breadcrumb a:hover { text-shadow: var(--glow-sm); }
+
+.page-title {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  color: #eaffff;
+  margin-bottom: 1rem;
+  animation: powerOnFlicker 0.5s steps(8, end) both;
+}
+
+.page-desc {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.page-desc--tight { margin: 0 0 1rem; text-align: left; max-width: 780px; }
+
+/* ===================== Project gallery ===================== */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.work-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background: var(--panel-solid);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.work-card:hover, .work-card:focus-visible { border-color: var(--cyan); transform: translateY(-3px); }
+.work-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--border); }
+.work-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.2rem 1.3rem 1.3rem; }
+.work-card h3 { font-size: 1.2rem; color: #eaffff; margin-bottom: 0.45rem; }
+.work-card:hover h3 { color: var(--cyan); }
+.work-card p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.55; margin-bottom: 1rem; }
+.work-card-tags { margin-top: auto; font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan-soft); }
+
+.work-heading { font-size: 1.6rem; color: #eaffff; margin: 3.5rem 0 0; }
+.work-heading:first-child { margin-top: 0; }
+
+
+.evidence-grid--three { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.cube-grid { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
+.cube { border: 1px solid var(--border); border-top: 3px solid var(--cube); background: var(--panel-solid); border-radius: 2px; overflow: hidden; scroll-margin-top: 90px; }
+/* cube colours */
+#bound { --cube: #CFE6FF; }
+#gravity { --cube: #A566FF; }
+#dark { --cube: #A9B4E0; }
+#nova { --cube: #FFE7A0; }
+#heart { --cube: #FF6FB0; }
+#sun { --cube: #FF9A2E; }
+#crystal { --cube: #4FE8D6; }
+#water { --cube: #3FA9FF; }
+#earth { --cube: #C98A4B; }
+#fire { --cube: #FF4E1A; }
+#snow { --cube: #C4E6FF; }
+#ice { --cube: #7FD0FF; }
+#ether { --cube: #2FB8E8; }
+#metal { --cube: #98A2B0; }
+#dream { --cube: #C7B2FF; }
+#mirror { --cube: #DCEEFF; }
+#music { --cube: #FF7AC8; }
+#puppet { --cube: #FFC86A; }
+#astral { --cube: #7A86FF; }
+#ink { --cube: #4650D2; }
+#chess { --cube: #E9DFC6; }
+#gaia { --cube: #A9C84E; }
+#storm { --cube: #D8FF5A; }
+#paper { --cube: #E0552B; }
+#clockwork { --cube: #D0703F; }
+#pack { --cube: #C8603A; }
+#outlaw { --cube: #E8853A; }
+#rift { --cube: #6E7FDC; }
+#wildcard { --cube: #4FA860; }
+#neon { --cube: #FF2BD6; }
+#scale { --cube: #A9CDB4; }
+#eclipse { --cube: #F4F1E8; }
+.cube-film { position: relative; aspect-ratio: 16 / 9; background: #000; scroll-margin-top: 90px; }
+.cube-film img, .cube-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cube-film video { position: absolute; inset: 0; pointer-events: none; }
+/* the whole picture is the button; its triangle hides while the film runs */
+.cube-play { position: absolute; inset: 0; width: 100%; background: none; border: 0; cursor: pointer; }
+.cube-play::before { content: ''; position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(3, 8, 17, 0.8); }
+.cube-play::after { content: ''; position: absolute; right: 22px; bottom: 21px; border: 8px solid transparent; border-left: 13px solid #eaffff; border-right: 0; }
+.cube-film.playing .cube-play::before, .cube-film.playing .cube-play::after { display: none; }
+.cube-play:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
+.cube-body { padding: 1rem 1.2rem 1.1rem; }
+.case-section .cube h3 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+.case-section .cube p { font-size: 0.98rem; margin-bottom: 0.7rem; }
+.cube summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.85rem; color: var(--cyan-soft); padding: 0.35rem 0; }
+.case-section .cube .cube-own { margin: 0.6rem 0 0.8rem; color: var(--text); }
+.cube ul { list-style: none; margin: 0; padding: 0; }
+.cube li { padding: 0.55rem 0; border-top: 1px solid var(--border); font-size: 0.93rem; line-height: 1.5; color: var(--text-dim); }
+.cube li button { display: block; background: none; border: 0; padding: 0.15rem 0; font: 600 1rem/1.5 var(--font-body); color: #eaffff; text-align: left; cursor: pointer; }
+.cube li button:hover, .cube li button[aria-pressed="true"] { color: var(--cyan); }
+/* opened, a cube takes the whole row: a bigger film that stays put beside its moves */
+@media (min-width: 900px) {
+  .cube:has(details[open]) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; align-items: start; overflow: clip; }
+  .cube:has(details[open]) .cube-film { position: sticky; top: 74px; }
+}
+
+.case-end { margin-top: 1.5rem; }
+
+.gallery-card-cta {
+  margin-top: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-soft, var(--cyan-soft));
+}
+
+/* ===================== Case study layout ===================== */
+.case-section { margin-bottom: 3.5rem; }
+.case-section:last-child { margin-bottom: 0; }
+
+.case-section h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin-bottom: 1rem;
+  color: #eaffff;
+}
+
+.case-section p { color: var(--text-dim); font-size: 1.05rem; max-width: 780px; }
+
+.case-section h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #eaffff;
+  margin: 1.6rem 0 0.3rem;
+}
+.case-section h3:first-of-type { margin-top: 0; }
+
+.resume-meta {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dimmer);
+  margin: 0 0 0.8rem;
+}
+
+.resume-list {
+  color: var(--text-dim);
+  font-size: 1.02rem;
+  max-width: 780px;
+  margin: 0 0 1.2rem;
+  padding-left: 1.3rem;
+}
+.resume-list li { margin-bottom: 0.5rem; }
+.resume-list li:last-child { margin-bottom: 0; }
+.resume-list strong { color: var(--text); }
+
+.case-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.case-grid-demo { grid-template-columns: 420px 1fr; }
+
+.device-demo {
+  width: 420px;
+  max-width: 100%;
+}
+
+.device-demo .prescript-header { font-size: 0.9rem; }
+.device-demo .prescript-diff { font-size: 0.78rem; }
+.device-demo .prescript-streak { font-size: 0.72rem; }
+.device-demo .prescript-text { font-size: 1.4rem; }
+.device-demo .prescript-text.len-md { font-size: 1.1rem; }
+.device-demo .prescript-text.len-lg { font-size: 0.9rem; }
+.device-demo .prescript-text.len-xl { font-size: 0.74rem; line-height: 1.3; }
+.device-demo .prescript-swipe button { font-size: 0.7rem; }
+.device-demo .prescript-actions button { font-size: 0.85rem; padding: 6px 16px; }
+
+.device-demo .app-topbar-title { font-size: 0.72rem; }
+.device-demo .app-back { font-size: 0.7rem; padding: 4px 10px; }
+.device-demo .app-icon { font-size: 0.7rem; padding: 18px 8px; }
+.device-demo .app-icon-glyph { font-size: 1.6rem; }
+.device-demo .device-footer-hint { font-size: 0.62rem; }
+.device-demo .tool-btn { font-size: 0.8rem; padding: 10px 26px; }
+.device-demo .tool-btn-sm { font-size: 0.72rem; padding: 8px 14px; }
+.device-demo .tool-answer { font-size: 1.05rem; }
+.device-demo .coin-face { width: 110px; height: 110px; font-size: 0.78rem; }
+.device-demo .tarot-card { width: 170px; min-height: 150px; }
+.device-demo .tarot-name { font-size: 0.8rem; }
+.device-demo .tarot-meaning { font-size: 0.65rem; }
+.device-demo .timer-readout { font-size: 2.2rem; }
+.device-demo .cipher-input,
+.device-demo .cipher-output { font-size: 0.78rem; }
+.device-demo .cipher-shift-row { font-size: 0.68rem; }
+.device-demo .recon-tab { font-size: 0.66rem; padding: 7px; }
+.device-demo .recon-row { font-size: 0.68rem; }
+.device-demo .recon-disclaimer { font-size: 0.58rem; }
+
+/* ===================== Blackjack demo (project-blackjack.html) ===================== */
+.bj-table {
+  width: 420px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 2px;
+  padding: 1.6rem;
+  box-shadow: var(--glow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.bj-row { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.bj-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.bj-sum { color: var(--cyan-soft); margin-left: 0.5em; }
+
+.bj-hand { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 74px; }
+
+.bj-card {
+  width: 46px;
+  height: 66px;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel-solid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  line-height: 1.1;
+  animation: bjDeal 0.25s ease;
+}
+
+.bj-card-rank { font-size: 1.05rem; font-weight: 700; }
+.bj-card-suit { font-size: 0.95rem; }
+
+.bj-card-black { color: var(--cyan-soft); box-shadow: 0 0 10px rgba(55, 244, 255, 0.2); }
+.bj-card-red { color: var(--amber-soft); box-shadow: 0 0 10px rgba(255, 184, 77, 0.2); }
+
+.bj-card-back {
+  color: var(--text-dimmer);
+  font-size: 1.3rem;
+  border-style: dashed;
+}
+
+@keyframes bjDeal {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bj-status {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--violet-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 0;
+}
+
+.bj-controls { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.bj-chip-row, .bj-play-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.bj-chip-row.hidden, .bj-play-row.hidden { display: none; }
+
+.bj-chips, .bj-bet-readout {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.bj-chips span, .bj-bet-readout span { color: var(--cyan-soft); }
+
+.bj-hands { display: flex; gap: 0.8rem; }
+
+.bj-hand-block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 2px;
+  padding: 0.4rem;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bj-hand-block.active {
+  border-color: var(--accent-border-strong, var(--border-strong));
+  box-shadow: 0 0 12px var(--accent-glow, rgba(124, 107, 255, 0.3));
+}
+
+.bj-hand-block.hidden { display: none; }
+
+.bj-hand-block .bj-hand { min-height: 60px; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan-soft);
+  margin-bottom: 2rem;
+}
+.back-link:hover { text-shadow: var(--glow-sm); }
+
+.spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.spec-list li {
+  border: 1px solid var(--accent-border, var(--border));
+  border-radius: 2px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+.spec-list strong { color: var(--accent-soft, var(--cyan-soft)); display: block; font-size: 0.75rem; letter-spacing: 0.1em; font-family: var(--font-mono); margin-bottom: 0.3rem; }
+
+/* Scaffolding marker for case-study sections still waiting on real
+   specifics (screenshots, exact findings, scores) -- clearly a draft
+   note, never mistaken for finished copy. Safe to leave in while a page
+   is being filled out; each one should be removed once real content
+   replaces it. */
+.case-todo {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px dashed rgba(255, 184, 77, 0.5);
+  border-radius: 2px;
+  background: rgba(255, 184, 77, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--amber-soft);
+  max-width: 780px;
+}
+.case-todo strong { letter-spacing: 0.08em; }
+
+/* Staggered scroll-reveal — cascades grid children in one after another
+   instead of all fading in at once, like a terminal listing items. */
+
+/* ===================== Responsive ===================== */
+@media (max-width: 1000px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .section { padding-top: 3rem; padding-bottom: 3rem; }
+  .section--first { padding-top: 1.5rem; }
+  .work-grid, .work-grid--2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .project-card { grid-template-columns: 1fr; padding: 1.8rem; }
+  .device { margin: 0 auto; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .case-grid { grid-template-columns: minmax(0, 1fr); } /* minmax: the 420px demo device may shrink on a phone */
+}
+
+@media (max-width: 720px) {
+  .main-nav { display: none; }
+  .nav-toggle { display: flex; }
+  .main-nav.open {
+    display: flex;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: rgba(3, 8, 17, 0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem;
+    gap: 1.2rem;
+  }
+}
+
+/* ===================== Print ===================== */
+@media print {
+  .no-print, .grid-bg, .site-header, .site-footer,
+  .grid-floor, .intro-overlay { display: none !important; }
+
+  body { background: #fff; color: #111; font-size: 12pt; }
+
+  .page-banner { padding: 0 0 1rem; }
+  .page-title {
+    background: none; -webkit-text-fill-color: #111; color: #111;
+    filter: none; animation: none; font-size: 22pt;
+  }
+  .page-desc { color: #333; max-width: none; }
+
+  .section { padding: 0; }
+  .section-inner { max-width: none; padding: 0; }
+
+  .case-section { margin-bottom: 1.1rem; page-break-inside: avoid; }
+  .case-section h2 {
+    background: none; -webkit-text-fill-color: #111; color: #111;
+    filter: none; animation: none; font-size: 13pt; margin-bottom: 0.4rem;
+  }
+  .case-section h3 { color: #111; font-size: 11pt; margin: 0.7rem 0 0.15rem; }
+  .case-section p, .resume-list, .resume-meta { color: #222; max-width: none; }
+  .resume-list strong { color: #000; }
+
+  .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .skill-block {
+    background: none; border: 1px solid #ccc; border-top: 2px solid #888;
+    padding: 0.6rem 0.8rem; box-shadow: none;
+  }
+  .skill-block h3 { font-size: 10pt; }
+
+  .feature-grid { gap: 0.6rem; }
+  .feature-card { background: none; border: 1px solid #ccc; box-shadow: none; }
+    .tech-tags span {
+    background: none; border: 1px solid #999; color: #222; box-shadow: none;
+  }
+
+  a { color: #111; text-decoration: underline; }
+}

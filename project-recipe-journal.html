@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Recipe Journal // Garrett H.</title>
+<meta name="description" content="Recipe Journal: paste a link and get a clean recipe with amounts written into each step. Works offline on a phone.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Garrett H.">
+<meta property="og:title" content="Recipe Journal // Garrett H.">
+<meta property="og:description" content="Recipe Journal: paste a link and get a clean recipe with amounts written into each step. Works offline on a phone.">
+<meta property="og:url" content="https://hurleycorp.github.io/project-recipe-journal.html">
+<meta property="og:image" content="https://hurleycorp.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
+    <nav class="main-nav">
+      <a href="index.html#about" data-nav="about">ABOUT</a>
+      <a href="projects.html" data-nav="projects">PROJECTS</a>
+      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
+        <span class="bg-toggle-dot"></span>TRON
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
+    <p class="breadcrumb"><a href="index.html">HOME</a> // <a href="projects.html">PROJECTS</a> // RECIPE JOURNAL</p>
+    <h1 class="page-title">Recipe Journal</h1>
+    <p class="page-desc">Paste a link to a recipe and get just the recipe, with the amounts written into the steps where you need them.</p>
+  </section>
+
+  <section class="section section--first">
+    <div class="section-inner">
+
+      <div class="case-section reveal">
+        <h2>What it does</h2>
+        <p>Recipe sites bury the recipe, and then make you scroll back up for every measurement. This pulls the recipe out of the page and rewrites the steps so "add the garlic" becomes "add the garlic (4 cloves)". Change the servings and both update.</p>
+        <div class="evidence-grid evidence-grid--wide">
+          <figure class="evidence-frame">
+            <a href="assets/recipe-journal.webp" target="_blank" rel="noopener"><img src="assets/recipe-journal.webp" alt="A chili recipe with ingredient amounts highlighted inside each instruction step" width="1280" height="800" loading="lazy"></a>
+            <figcaption><strong>AMOUNTS IN THE STEPS</strong>Only on the first mention, and never when it would have to guess. Demo recipe.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="case-section reveal">
+        <h2>How it works</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Reads almost any recipe site</h3>
+            <p>It looks for the structured data most recipe sites include, and falls back to finding the ingredient and instruction lists in the page.</p>
+          </div>
+          <div class="feature-card">
+            <h3>A shopping list that adds up</h3>
+            <p>Butter from two recipes becomes one line, converting units along the way (2 tbsp and 1/4 cup make 6 tbsp), grouped by store section.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Works with no signal</h3>
+            <p>The phone keeps a full copy of the book. Changes made in the kitchen or the store sync when the server can be reached again.</p>
+          </div>
+          <div class="feature-card">
+            <h3>No dependencies</h3>
+            <p>Plain HTML, CSS and JavaScript with a small Node server. Nothing to install, nothing to build.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-section reveal">
+        <h2>Built with</h2>
+        <div class="tech-tags"><span>Node.js</span><span>JavaScript</span><span>Service workers</span><span>IndexedDB</span><span>schema.org data</span><span>systemd</span></div>
+        <div class="case-end"><p>The code is private for now. I'm happy to walk through it or give a live demo in an interview.</p></div>
+        <div class="hero-actions hero-actions--start"><a href="projects.html" class="btn btn-ghost">BACK TO PROJECTS</a></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

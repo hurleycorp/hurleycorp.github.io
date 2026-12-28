@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Chrysalis // Garrett H.</title>
+<meta name="description" content="Chrysalis: a free desktop companion for Warframe with live timers, crafting trees, market prices and an in-game overlay.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Garrett H.">
+<meta property="og:title" content="Chrysalis // Garrett H.">
+<meta property="og:description" content="Chrysalis: a free desktop companion for Warframe with live timers, crafting trees, market prices and an in-game overlay.">
+<meta property="og:url" content="https://hurleycorp.github.io/project-chrysalis.html">
+<meta property="og:image" content="https://hurleycorp.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-bracket" aria-hidden="true">[</span>GH<span class="logo-dot">_</span>SYS<span class="logo-bracket" aria-hidden="true">]</span></a>
+    <nav class="main-nav">
+      <a href="index.html#about" data-nav="about">ABOUT</a>
+      <a href="projects.html" data-nav="projects">PROJECTS</a>
+      <a href="index.html#skills" data-nav="skills">SKILLS</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bg-toggle" id="bgToggle" type="button" aria-pressed="true" aria-label="Toggle Tron background">
+        <span class="bg-toggle-dot"></span>TRON
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="grid-floor banner-grid-floor" aria-hidden="true"></div>
+    <p class="breadcrumb"><a href="index.html">HOME</a> // <a href="projects.html">PROJECTS</a> // CHRYSALIS</p>
+    <h1 class="page-title">Chrysalis</h1>
+    <p class="page-desc">A free desktop companion for the game Warframe: what to do today, how to build things, and what they are worth.</p>
+  </section>
+
+  <section class="section section--first">
+    <div class="section-inner">
+
+      <div class="case-section reveal">
+        <h2>What it does</h2>
+        <p>Warframe is a huge game with hundreds of things to craft and a player-run market. The existing companion app has ads and locks features behind a subscription, so I made my own. It keeps a live picture of the game, plans what to farm, and shows prices while you play.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-frame">
+            <a href="assets/chrysalis-today.webp" target="_blank" rel="noopener"><img src="assets/chrysalis-today.webp" alt="Chrysalis Today page with daily tasks and a live diagram of in-game cycles" width="1400" height="836" loading="lazy"></a>
+            <figcaption><strong>TODAY</strong>What is worth doing before the next reset, with live timers on the right.</figcaption>
+          </figure>
+          <figure class="evidence-frame">
+            <a href="assets/chrysalis-foundry.webp" target="_blank" rel="noopener"><img src="assets/chrysalis-foundry.webp" alt="Chrysalis Foundry page with a grid of 816 craftable items" width="1400" height="836" loading="lazy"></a>
+            <figcaption><strong>FOUNDRY</strong>Every item in the game, with its full crafting tree.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="case-section reveal">
+        <h2>How it works</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Reading the screen</h3>
+            <p>When reward choices appear in the game, it takes a screenshot, reads the names with on-device text recognition and shows the prices in an overlay before the timer runs out.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Being a good guest</h3>
+            <p>All web requests go through one place that identifies itself, caches answers and stays under three requests a second per site. The part that draws the window has no network access at all.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Following the game</h3>
+            <p>It reads the log file the game writes to spot missions, trades and rewards. It never sends the game any input or automates play. Reading your own inventory is optional and uses a separate open-source helper you choose to install.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Works out the maths</h3>
+            <p>Expected value of a relic, how good a random weapon mod really is, the fastest route to the next rank. Each is a small function with its own tests, across more than 60 test files.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-section reveal">
+        <h2>Built with</h2>
+        <div class="tech-tags"><span>Electron</span><span>JavaScript</span><span>Tesseract OCR</span><span>REST APIs</span><span>Windows overlays</span><span>axe-core</span></div>
+        <div class="case-end"><p>Warframe and its item art belong to Digital Extremes. Chrysalis is a fan project and not connected to them.</p><p>The code is private for now. I'm happy to walk through it or give a live demo in an interview.</p></div>
+        <div class="hero-actions hero-actions--start"><a href="projects.html" class="btn btn-ghost">BACK TO PROJECTS</a></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Garrett H. &middot; Built with a bit of Tron energy. <button class="secret-trigger" id="secretTrigger" type="button" aria-label="Play the light-cycle game"><span class="secret-trigger-dot"></span>PLAY THE GRID</button></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
